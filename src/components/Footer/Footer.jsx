@@ -4,11 +4,11 @@ import { motion } from 'framer-motion';
 
 const Footer = () => {
   return (
-    <motion.footer 
-    className="bg-gray-900/50 border-t border-gray-800 pt-2"
-    initial={{ opacity: 0, y: 5}}
-    animate={{ opacity: 1, y: 0}}
-    transition={{ duration: 0.5 }}
+    <motion.footer
+      className="bg-gray-900/50 border-t border-gray-800 pt-2 z-50"
+      initial={{ opacity: 0, y: 5 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
     >
       <div className="sm:px-6 lg:px-4 md:flex md:justify-between">
         <div className="flex justify-between grid-cols-1 gap-3 md:grid-cols-2 md:gap-30 mb-1 z-0 md:mx-10 mx-5">
