@@ -60,36 +60,35 @@ const Navbar = () => {
     { name: 'Playbooks', path: '/playbooks' },
     { name: 'Tools', path: '/tools' },
     { name: 'Strategies', path: '/strategies' },
-    { name: 'Community', path: '#'},
+    { name: 'Community', path: '#' },
   ];
 
   return (
-    <motion.nav 
-    className="md:sticky top-0 z-50 w-full bg-gray-950/20 backdrop-blur-md border-b border-gray-600 shadow-md"
-    initial={{ scale: 0.6, opacity: 0, y: -10}}
-    animate={{ scale: 1, opacity: 1, y: 0}}
-    transition={{ duration: 0.7 }}
+    <motion.nav
+      className="md:sticky top-0 z-50 w-full bg-gray-950/20 backdrop-blur-md border-b border-gray-600 shadow-md"
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7 }}
     >
-      <div className="max-w-7xl px-4 sm:px-6 lg:px-8 md:px-80">
+      <div className="max-w-8xl px-4 sm:px-6 lg:px-8 md:px-80">
         <div className="flex items-center  h-12 hover:h-16 transition-all duration-300">
           {/* Logo */}
-            <div className="text-2xl font-bold text-green-500 tracking-wide flex items-center gap-1">
-              <img className='h-12' src="src/assets/logo.jpg" alt="ShareHack" />
-              ShareHack
+          <div className="text-2xl font-bold text-green-500 tracking-wide flex items-center gap-1">
+            <img className='h-12' src="src/assets/logo.jpg" alt="ShareHack" />
+            ShareHack
           </div>
 
           {/* Desktop Menu */}
           <div className="hidden md:block">
-            <div className="ml-90 flex space-x-6">
+            <div className="ml-100 flex space-x-6">
               {navLinks.map((link) => {
                 const isActive = location.pathname === link.path;
                 return (
                   <Link
                     key={link.name}
                     to={link.path}
-                    className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
-                      isActive ? 'text-green-500 bg-gray-900/50 underline' : 'text-gray-300 hover:text-white hover:bg-gray-800'
-                    }`}
+                    className={`px-3 py-2 rounded-md text-sm md:text-md font-medium transition-all duration-300 ${isActive ? 'text-green-500 bg-gray-900/50 underline' : 'text-gray-300 hover:text-white hover:bg-gray-800'
+                      }`}
                   >
                     {link.name}
                   </Link>
@@ -100,13 +99,12 @@ const Navbar = () => {
 
           {/* Profile Icon (Desktop) */}
           <div className="hidden md:block">
-            <Link 
-              to="/profile" 
-              className={`md:ml-90 p-2 rounded-full transition-colors inline-flex items-end border-2 border-purple-300 ${
-                location.pathname === '/profile' 
-                  ? 'bg-green-500/20 text-purple-400' 
+            <Link
+              to="/profile"
+              className={`md:ml-90 p-2 rounded-full transition-colors inline-flex items-end border-2 border-purple-300 ${location.pathname === '/profile'
+                  ? 'bg-green-500/20 text-purple-400'
                   : 'text-gray-300 hover:text-white hover:bg-gray-800'
-              }`}
+                }`}
               title="Profile"
             >
               <User size={20} />
@@ -129,7 +127,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <motion.div 
+        <motion.div
           className="md:hidden bg-gray-950 border-b border-gray-800 absolute w-full shadow-lg"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -141,11 +139,10 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`block px-3 py-3 rounded-md text-base font-medium transition-colors ${
-                    isActive
+                  className={`block px-3 py-3 rounded-md text-base font-medium transition-colors ${isActive
                       ? 'text-green-400 bg-gray-900'
                       : 'text-gray-300 hover:text-white hover:bg-gray-800'
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between">
                     {link.name}
@@ -156,11 +153,10 @@ const Navbar = () => {
             <div className="border-t border-gray-800 my-2 pt-2">
               <Link
                 to="/profile"
-                className={`flex items-center gap-3 px-3 py-3 rounded-md text-base font-medium transition-colors ${
-                  location.pathname === '/profile'
+                className={`flex items-center gap-3 px-3 py-3 rounded-md text-base font-medium transition-colors ${location.pathname === '/profile'
                     ? 'text-purple-400 bg-gray-900'
                     : 'text-gray-300 hover:text-white hover:bg-gray-800'
-                }`}
+                  }`}
                 onClick={() => setIsOpen(false)}
               >
                 <User size={20} />
