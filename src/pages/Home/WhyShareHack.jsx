@@ -1,7 +1,9 @@
 import { motion } from 'framer-motion';
 import { CheckCircle2, Target, Clock, Briefcase, ChevronRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const WhyShareHack = () => {
+  const navigate = useNavigate();
   const points = [
     { title: "What to do", description: "Clear objectives and goals for every methodology.", icon: <Target className="text-green-400" size={24} /> },
     { title: "When to do it", description: "Structured timelines and actionable phases.", icon: <Clock className="text-green-400" size={24} /> },

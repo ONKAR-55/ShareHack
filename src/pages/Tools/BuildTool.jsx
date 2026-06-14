@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Shield } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const BuildTool = () => {
     return (
@@ -14,12 +15,11 @@ const BuildTool = () => {
             <p className="text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
                 Create your own tool to document your workflow, share it with the community.
             </p>
-            <button
-                // onClick={alert("Coming soon..!")}
+            <Link to="/strategies/create-tool"
                 className="bg-red-700 hover:bg-red-600 text-white font-semibold py-3 px-8 rounded-lg shadow-[0_0_20px_rgba(239,68,68,0.15)] transition-all flex items-center justify-center gap-2 mx-auto">
                 <Shield size={20} />
                 Add Your Tool
-            </button>
+            </Link>
         </motion.div>
     );
 };

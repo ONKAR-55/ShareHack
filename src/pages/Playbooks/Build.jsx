@@ -1,9 +1,10 @@
 import { PlusCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 const Build = () => {
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -14,12 +15,11 @@ const Build = () => {
       <p className="text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
         Create your own playbook to document your workflow, share it with the community.
       </p>
-      <button 
-      // onClick={alert("Coming soon..!")}
-      className="bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 px-8 rounded-lg shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all flex items-center justify-center gap-2 mx-auto">
+      <Link to="/strategies/create-playbook"
+        className="bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 px-8 rounded-lg shadow-[0_0_20px_rgba(59,130,246,0.4)] transition-all flex items-center justify-center gap-2 mx-auto">
         <PlusCircle size={20} />
         Build Your Playbook
-      </button>
+      </Link>
     </motion.div>
   );
 };
