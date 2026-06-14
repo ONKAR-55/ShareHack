@@ -1,45 +1,148 @@
-export const categories = [
+export const toolCategories = [
+  "All",
   "Information Gathering",
   "Enumeration",
   "Web Testing",
-  "Password Auditing",
-  "API Testing"
+  "API Testing",
+  "Password Auditing"
 ];
 
 export const toolsData = [
   {
-    id: 1,
+    id: "nmap",
     name: "Nmap",
     category: "Information Gathering",
-    description: "Network exploration tool and security / port scanner.",
-    url: "https://nmap.org"
+    difficulty: "Beginner",
+    shortDescription: "Network discovery and port scanning tool.",
+    officialWebsite: "https://nmap.org/",
+    installation: {
+      linux: "sudo apt install nmap",
+      windows: "Download installer from https://nmap.org/download.html",
+      mac: "brew install nmap"
+    },
+    prerequisites: ["Linux Basics", "Networking Basics"],
+    commands: [
+      {
+        cmd: "nmap target.com",
+        description: "Scan common ports."
+      },
+      {
+        cmd: "nmap -sV target.com",
+        description: "Detect service versions."
+      },
+      {
+        cmd: "nmap -p- -T4 target.com",
+        description: "Aggressive scan across all 65535 ports."
+      }
+    ],
+    expectedOutputs: ["Open Ports", "Running Services", "Service Versions"],
+    commonErrors: [
+      { error: "Permission Denied", solution: "Use sudo before the nmap command to allow raw packet crafting." },
+      { error: "Host Seems Down", solution: "The host might be blocking ping requests. Try adding the -Pn flag." }
+    ],
+    workflowPosition: ["Reconnaissance", "Scanning"],
+    usedInPlaybooks: ["Web Pentesting", "Bug Bounty", "Network Pentesting"],
+    relatedTools: ["Masscan", "Rustscan"],
+    commonTasks: ["Find Open Ports", "Identify Services"],
+    isOfficial: true
   },
   {
-    id: 2,
-    name: "Gobuster",
+    id: "amass",
+    name: "Amass",
+    category: "Information Gathering",
+    difficulty: "Intermediate",
+    shortDescription: "Subdomain enumeration and attack surface mapping.",
+    officialWebsite: "https://github.com/owasp-amass/amass",
+    installation: {
+      linux: "sudo snap install amass",
+      windows: "Download binary from GitHub releases.",
+      mac: "brew tap owasp-amass/amass && brew install amass"
+    },
+    prerequisites: ["Command Line Basics", "DNS Knowledge"],
+    commands: [
+      {
+        cmd: "amass enum -d target.com",
+        description: "Basic subdomain enumeration."
+      },
+      {
+        cmd: "amass enum -active -d target.com",
+        description: "Active enumeration attempting zone transfers."
+      }
+    ],
+    expectedOutputs: ["Subdomain List", "Attack Surface Mapping"],
+    commonErrors: [
+      { error: "No config file found", solution: "Create a config.ini file to add API keys for better results." },
+      { error: "Rate Limited", solution: "Increase delay or add more API keys to the config file." }
+    ],
+    workflowPosition: ["Reconnaissance"],
+    usedInPlaybooks: ["Bug Bounty", "Web Application Testing"],
+    relatedTools: ["Subfinder", "Assetfinder"],
+    commonTasks: ["Subdomain Discovery", "Asset Mapping"]
+  },
+  {
+    id: "ffuf",
+    name: "ffuf",
     category: "Enumeration",
-    description: "Directory/File, DNS and VHost busting tool written in Go.",
-    url: "https://github.com/OJ/gobuster"
+    difficulty: "Intermediate",
+    shortDescription: "Fast web fuzzing tool written in Go.",
+    officialWebsite: "https://github.com/ffuf/ffuf",
+    installation: {
+      linux: "go install github.com/ffuf/ffuf/v2@latest",
+      windows: "Download binary from GitHub releases.",
+      mac: "brew install ffuf"
+    },
+    prerequisites: ["Understanding of HTTP", "Wordlists (e.g., SecLists)"],
+    commands: [
+      {
+        cmd: "ffuf -w wordlist.txt -u http://target.com/FUZZ",
+        description: "Basic directory fuzzing."
+      },
+      {
+        cmd: "ffuf -w wordlist.txt -u http://target.com/ -H 'Host: FUZZ.target.com'",
+        description: "Virtual host fuzzing."
+      }
+    ],
+    expectedOutputs: ["Hidden Endpoints", "Virtual Hosts", "Interesting Parameters"],
+    commonErrors: [
+      { error: "Too many 403s", solution: "Filter out status codes using -fc 403." },
+      { error: "Missing wordlist", solution: "Ensure the path to your wordlist is correct." }
+    ],
+    workflowPosition: ["Content Discovery", "Fuzzing"],
+    usedInPlaybooks: ["Web Application Testing", "Bug Bounty"],
+    relatedTools: ["Gobuster", "Dirsearch"],
+    commonTasks: ["Directory Discovery", "Virtual Host Discovery"]
   },
   {
-    id: 3,
+    id: "burp-suite",
     name: "Burp Suite",
     category: "Web Testing",
-    description: "An integrated platform for performing security testing of web applications.",
-    url: "https://portswigger.net/burp"
+    difficulty: "Beginner",
+    shortDescription: "Web application security testing platform.",
+    officialWebsite: "https://portswigger.net/burp",
+    installation: {
+      linux: "Download script from PortSwigger and run.",
+      windows: "Download installer from PortSwigger.",
+      mac: "Download DMG from PortSwigger."
+    },
+    prerequisites: ["HTTP/HTTPS Basics", "Browser Proxy Configuration"],
+    commands: [
+      {
+        cmd: "Start Proxy",
+        description: "Configure browser to use 127.0.0.1:8080"
+      },
+      {
+        cmd: "Send to Repeater",
+        description: "Ctrl+R (or Cmd+R) to send a request for manual manipulation."
+      }
+    ],
+    expectedOutputs: ["Captured Traffic", "Security Findings", "Modified Requests"],
+    commonErrors: [
+      { error: "HTTPS sites not loading", solution: "Install PortSwigger CA certificate in your browser." },
+      { error: "Port 8080 in use", solution: "Change proxy listener to another port like 8081." }
+    ],
+    workflowPosition: ["Manual Testing", "Intercepting"],
+    usedInPlaybooks: ["Web Application Testing", "API Testing", "Bug Bounty"],
+    relatedTools: ["OWASP ZAP", "Postman"],
+    commonTasks: ["Intercept Traffic", "Manual Manipulation"]
   },
-  {
-    id: 4,
-    name: "Hashcat",
-    category: "Password Auditing",
-    description: "World's fastest and most advanced password recovery utility.",
-    url: "https://hashcat.net/hashcat/"
-  },
-  {
-    id: 5,
-    name: "Postman",
-    category: "API Testing",
-    description: "An API platform for building and using APIs.",
-    url: "https://www.postman.com/"
-  }
 ];

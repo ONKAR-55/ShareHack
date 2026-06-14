@@ -6,6 +6,7 @@ import Tools from '../pages/Tools';
 import Strategies from '../pages/Strategies';
 import Profile from '../pages/Profile';
 import PlaybookCard from '../components/PlaybookCard/PlaybookCard';
+import ToolCard from '../components/ToolCard/ToolCard';
 
 const AppRoutes = () => {
   return (
@@ -16,6 +17,7 @@ const AppRoutes = () => {
           <Route path="playbooks" element={<Playbooks />} />
           <Route path="playbooks/:id" element={<PlaybookCard />} />
           <Route path="tools" element={<Tools />} />
+          <Route path="tools/:id" element={<ToolCard />} />
           <Route path="strategies" element={<Strategies />} />
           <Route path="profile" element={<Profile />} />
         </Route>

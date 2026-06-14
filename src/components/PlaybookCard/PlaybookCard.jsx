@@ -1,6 +1,6 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Clock, ShieldAlert, Terminal, CheckCircle, User } from 'lucide-react';
-import { playbooksData } from '../../data/playbooks';
+import { playbooksData, stepsData } from '../../data/playbooks';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 
@@ -9,58 +9,6 @@ const PlaybookCard = () => {
   const navigate = useNavigate();
   
   const playbook = playbooksData.find(p => p.id === parseInt(id)) || playbooksData[0];
-
-  const stepsData = [
-    { 
-      id: 1, 
-      title: "Information Gathering", 
-      goal: "Discover assets, endpoints and parameters.",
-      tools: [
-        { name: "Amass", id: "amass" },
-        { name: "ffuf", id: "ffuf" },
-        { name: "Burp Suite", id: "burp-suite" }
-      ],
-      expectedOutput: ["Subdomains", "Endpoints", "Parameters"]
-    },
-    { 
-      id: 2, 
-      title: "Vulnerability Scanning", 
-      goal: "Identify potential misconfigurations and outdated software versions.",
-      tools: [
-        { name: "Nmap", id: "nmap" },
-        { name: "Nuclei", id: "nuclei" }
-      ],
-      expectedOutput: ["Open Ports", "CVEs", "Misconfigurations"]
-    },
-    { 
-      id: 3, 
-      title: "Exploitation", 
-      goal: "Attempt to exploit discovered vulnerabilities safely to verify impact.",
-      tools: [
-        { name: "Metasploit", id: "metasploit" },
-        { name: "SQLmap", id: "sqlmap" }
-      ],
-      expectedOutput: ["Proof of Concept", "Confirmed Vulnerability"]
-    },
-    { 
-      id: 4, 
-      title: "Post Exploitation", 
-      goal: "Determine the extent of the breach and potential pivot points.",
-      tools: [
-        { name: "BloodHound", id: "bloodhound" }
-      ],
-      expectedOutput: ["Attack Paths", "Privilege Escalation Vectors"]
-    },
-    { 
-      id: 5, 
-      title: "Reporting", 
-      goal: "Document findings, steps to reproduce, and mitigation strategies.",
-      tools: [
-        { name: "ShareHack Builder", id: "builder" }
-      ],
-      expectedOutput: ["Executive Summary", "Technical Details", "Remediation"]
-    },
-  ];
 
   const storageKey = `sharehack_playbook_${id}_progress`;
   
@@ -82,7 +30,7 @@ const PlaybookCard = () => {
   const progressPercentage = (completedSteps.length / stepsData.length) * 100;
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 py-8">
+    <div className="w-full max-w-8xl mx-auto px-4 py-8">
       {/* Top Nav */}
       <button 
         onClick={() => navigate(-1)}

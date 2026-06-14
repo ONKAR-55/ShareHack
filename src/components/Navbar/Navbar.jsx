@@ -9,51 +9,7 @@ const Navbar = () => {
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
-  const getThemeColor = () => {
-    if (location.pathname.startsWith('/playbooks')) return 'blue';
-    if (location.pathname.startsWith('/tools')) return 'red';
-    if (location.pathname.startsWith('/profile')) return 'purple';
-    return 'green';
-  };
 
-  const theme = getThemeColor();
-
-  const themes = {
-    green: {
-      text: 'text-green-500',
-      textHover: 'hover:text-green-400',
-      bgActive: 'bg-green-500/10 text-green-400',
-      badgeText: 'text-green-400',
-      badgeBg: 'bg-green-500/20',
-      badgeBorder: 'border-green-500/30'
-    },
-    blue: {
-      text: 'text-blue-500',
-      textHover: 'hover:text-blue-400',
-      bgActive: 'bg-blue-500/10 text-blue-400',
-      badgeText: 'text-blue-400',
-      badgeBg: 'bg-blue-500/20',
-      badgeBorder: 'border-blue-500/30'
-    },
-    red: {
-      text: 'text-red-500',
-      textHover: 'hover:text-red-400',
-      bgActive: 'bg-red-500/10 text-red-400',
-      badgeText: 'text-red-400',
-      badgeBg: 'bg-red-500/20',
-      badgeBorder: 'border-red-500/30'
-    },
-    purple: {
-      text: 'text-purple-500',
-      textHover: 'hover:text-purple-400',
-      bgActive: 'bg-purple-500/10 text-purple-400',
-      badgeText: 'text-purple-400',
-      badgeBg: 'bg-purple-500/20',
-      badgeBorder: 'border-purple-500/30'
-    }
-  };
-
-  const currentTheme = themes[theme];
 
   const navLinks = [
     { name: 'Home', path: '/' },

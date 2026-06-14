@@ -1,55 +1,47 @@
 import { motion } from 'framer-motion';
-import { Terminal, ArrowRight } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { toolsData } from '../../data/tools';
+import ToolCard from '../Tools/Card';
 
 const PopularTools = () => {
-  const navigate = useNavigate();
-  
-  const tools = [
-    "Nmap", "Burp Suite", "OWASP ZAP", "Amass", "Hashcat"
-  ];
+  const topTools = toolsData.slice(0, 4);
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 py-16">
-      <div className="flex justify-between items-end mb-8">
-        <div>
-          <h2 className="text-3xl font-bold text-white">Popular <span className="text-red-500">Tools</span></h2>
-          <p className="text-gray-400 mt-2">Discover the industry standard tools for security testing.</p>
-        </div>
-        <button 
-          onClick={() => navigate('/tools')}
-          className="hidden sm:flex items-center gap-2 text-red-400 hover:text-red-300 font-medium transition-colors"
-        >
-          View All <ArrowRight size={18} />
-        </button>
-      </div>
-
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-        {tools.map((tool, idx) => (
-          <motion.div
-            key={idx}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: idx * 0.1 }}
-            whileHover={{ y: -5, scale: 1.03 }}
-            className="flex flex-col items-center justify-center p-6 bg-gray-900/50 border border-gray-800 rounded-xl hover:border-red-500/50 transition-all cursor-pointer group shadow-sm hover:shadow-[0_0_20px_rgba(239,68,68,0.15)]"
-          >
-            <div className="w-14 h-14 bg-red-500/10 text-red-400 rounded-full flex items-center justify-center mb-4 group-hover:bg-red-500/20 group-hover:scale-110 transition-all duration-300">
-              <Terminal size={26} />
-            </div>
-            <span className="text-gray-200 font-semibold group-hover:text-red-400 transition-colors text-center">{tool}</span>
-          </motion.div>
-        ))}
-      </div>
+    <motion.section 
+    initial={{ opacity: 0, x: 50 }}
+    whileInView={{ opacity: 1, x: 0 }}
+    transition={{ duration: 0.5, delay: 0.6 }}
+    viewport={{ once: true }}
+    className="py-20 border-t border-gray-800 relative overflow-hidden">
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-red-500/5 rounded-full blur-3xl" />
       
-      <button 
-        onClick={() => navigate('/tools')}
-        className="mt-8 w-full sm:hidden flex items-center justify-center gap-2 text-red-400 border border-red-500/30 rounded-lg py-3 hover:bg-red-500/10 transition-colors font-medium"
-      >
-        View All Tools <ArrowRight size={18} />
-      </button>
-    </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="flex justify-between items-end mb-12">
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Essential Tools</h2>
+            <p className="text-gray-400 max-w-2xl">
+              The industry standard utilities you need to perform effective security assessments.
+            </p>
+          </div>
+          <Link to="/tools" className="hidden md:flex items-center gap-2 text-red-400 hover:text-red-300 font-medium transition-colors group">
+            View All <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {topTools.map((tool) => (
+            <ToolCard key={tool.id} tool={tool} />
+          ))}
+        </div>
+
+        <div className="mt-8 text-center md:hidden">
+          <Link to="/tools" className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-medium transition-colors group">
+            View All Tools <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+      </div>
+    </motion.section>
   );
 };
 
