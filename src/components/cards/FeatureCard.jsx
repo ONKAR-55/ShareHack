@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Terminal, ChevronRight, CheckCircle, User } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-const Card = ({ tool }) => {
+const FeatureCard = ({ tool }) => {
   const navigate = useNavigate();
 
   return (
@@ -59,4 +59,4 @@ const Card = ({ tool }) => {
   );
 };
 
-export default Card;
+export default FeatureCard;

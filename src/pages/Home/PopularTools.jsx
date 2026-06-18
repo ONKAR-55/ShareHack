@@ -1,21 +1,21 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { toolsData } from '../../data/tools';
-import ToolCard from '../Tools/Card';
+import { toolsData } from '../../data/mock/tools';
+import FeatureCard from '../../components/cards/FeatureCard';
 
 const PopularTools = () => {
   const topTools = toolsData.slice(0, 4);
 
   return (
-    <motion.section 
-    initial={{ opacity: 0, x: 50 }}
-    whileInView={{ opacity: 1, x: 0 }}
-    transition={{ duration: 0.5, delay: 0.6 }}
-    viewport={{ once: true }}
-    className="py-20 border-t border-gray-800 relative overflow-hidden">
+    <motion.section
+      initial={{ opacity: 0, x: 50 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.5, delay: 0.6 }}
+      viewport={{ once: true }}
+      className="py-20 border-t border-gray-800 relative overflow-hidden">
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-red-500/5 rounded-full blur-3xl" />
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex justify-between items-end mb-12">
           <div>
@@ -31,7 +31,7 @@ const PopularTools = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {topTools.map((tool) => (
-            <ToolCard key={tool.id} tool={tool} />
+            <FeatureCard key={tool.id} tool={tool} />
           ))}
         </div>
 

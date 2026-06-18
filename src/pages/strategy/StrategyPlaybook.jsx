@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { BookOpen, ChevronRight, Settings, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-const StrategyPlaybookCard = ({ playbook }) => {
+const StrategyPlaybook = ({ playbook }) => {
   const navigate = useNavigate();
 
   return (
@@ -50,4 +50,4 @@ const StrategyPlaybookCard = ({ playbook }) => {
   );
 };
 
-export default StrategyPlaybookCard;
+export default StrategyPlaybook;

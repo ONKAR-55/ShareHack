@@ -1,8 +1,8 @@
-import Hero from "./Home/Hero";
-import HeroStatistics from "./Home/HeroStatistics";
-import PopularPlaybooks from "./Home/PopularPlaybooks";
-import PopularTools from "./Home/PopularTools";
-import WhyShareHack from "./Home/WhyShareHack";
+import Hero from "./home/Hero";
+import HeroStatistics from "./home/HeroStatistics";
+import PopularPlaybooks from "./home/PopularPlaybooks";
+import PopularTools from "./home/PopularTools";
+import WhyShareHack from "./home/WhyShareHack";
 
 const Home = () => {
   return (

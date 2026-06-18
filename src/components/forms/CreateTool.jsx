@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, Save, Lock, Eye, EyeOff } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { toolCategories } from '../../data/tools';
+import { categories } from '../../data/mock/Categories';
 
 const isAuthenticated = true;
 
@@ -65,10 +65,10 @@ const CreateTool = () => {
                             <label className="block text-sm font-medium text-gray-400 mb-1">Short Description</label>
                             <textarea className="w-full bg-gray-950 border border-gray-700 focus:border-red-500 rounded-lg py-2 px-4 text-white outline-none h-20 resize-none" placeholder="What does this tool do?"></textarea>
                         </div>
-                        <div>   
+                        <div>
                             <label className="block text-sm font-medium text-gray-400 mb-1">Category</label>
                             <select className="w-full bg-gray-950 border border-gray-700 focus:border-red-500 rounded-lg py-2 px-4 text-white outline-none">
-                                {toolCategories.map(c => <option key={c} value={c}>{c}</option>)}
+                                {categories.map(c => <option key={c} value={c}>{c}</option>)}
                             </select>
                         </div>
                         <div>

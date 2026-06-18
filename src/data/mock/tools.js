@@ -1,12 +1,3 @@
-export const toolCategories = [
-  "All",
-  "Information Gathering",
-  "Enumeration",
-  "Web Testing",
-  "API Testing",
-  "Password Auditing"
-];
-
 export const toolsData = [
   {
     id: "nmap",

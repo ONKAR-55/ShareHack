@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import FilterHeader from '../components/FilterHeader/FilterHeader';
-import Card from './Tools/Card';
-import { toolsData, toolCategories } from '../data/tools';
-import BuildTool from './Tools/BuildTool';
+import FeatureCard from '../components/cards/FeatureCard';
+import FilterHeader from '../components/global/FilterHeader/FilterHeader';
+import BuildButton from '../components/global/Buttons/BuildButton';
+import { toolsData } from '../data/mock/tools';
+import { categories } from '../data/mock/Categories'
 
 const Tools = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
-
   const filteredTools = toolsData.filter(tool => {
     const matchesSearch = tool.name.toLowerCase().includes(searchQuery.toLowerCase()) || tool.shortDescription.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = activeCategory === "All" || tool.category === activeCategory;
@@ -23,13 +23,13 @@ const Tools = () => {
         setSearchQuery={setSearchQuery} 
         activeCategory={activeCategory} 
         setActiveCategory={setActiveCategory}
-        categories={toolCategories}
+        categories={categories}
         accentColor="red"
       />
       
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 grow">
         {filteredTools.map((tool) => (
-          <Card key={tool.id} tool={tool} />
+          <FeatureCard key={tool.id} tool={tool} />
         ))}
 
         
@@ -45,7 +45,17 @@ const Tools = () => {
           </div>
         )}
       </div>
-      <BuildTool />
+      
+      <BuildButton 
+        accentColor="red"
+        highlightText="Tool"
+        titlePrefix="Have a"
+        titleSuffix="to share?"
+        description="Create your own tool to document your workflow, share it with the community."
+        linkTo="/strategies/create-tool"
+        buttonText="Add Your Tool"
+        iconName="Shield"
+      />
     </div>
   );
 };

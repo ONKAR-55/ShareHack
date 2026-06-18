@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { BookOpen, ChevronRight, CheckCircle, User } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-const Card = ({ playbook }) => {
+const FeaturePlaybook = ({ playbook }) => {
   const navigate = useNavigate();
 
   return (
@@ -50,4 +50,4 @@ const Card = ({ playbook }) => {
   );
 };
 
-export default Card;
+export default FeaturePlaybook;

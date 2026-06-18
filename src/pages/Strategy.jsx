@@ -2,13 +2,13 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Filter, Plus, ChevronDown, BookOpen, Terminal } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { categories } from '../data/Categories';
-import StrategyPlaybookCard from './Strategies/StrategyPlaybookCard';
-import StrategyTool from './Strategies/StrategyTool';
-import { playbooksData } from '../data/playbooks';
-import { toolsData } from '../data/tools';
+import { categories } from '../data/mock/Categories';
+import StrategyPlaybook from './strategy/StrategyPlaybook';
+import StrategyTool from './strategy/StrategyTool';
+import { playbooksData } from '../data/mock/playbooks';
+import { toolsData } from '../data/mock/tools';
 
-const Strategies = () => {
+const Strategy = () => {
   const [activeTab, setActiveTab] = useState("My Playbooks");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
@@ -132,7 +132,7 @@ const Strategies = () => {
       {/* Grid Content */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 grow">
         {activeTab === "My Playbooks" ? (
-          filteredItems.map(pb => <StrategyPlaybookCard key={pb.id} playbook={pb} />)
+          filteredItems.map(pb => <StrategyPlaybook key={pb.id} playbook={pb} />)
         ) : (
           filteredItems.map(tool => <StrategyTool key={tool.id} tool={tool} />)
         )}
@@ -153,4 +153,4 @@ const Strategies = () => {
   );
 };
 
-export default Strategies;
+export default Strategy;

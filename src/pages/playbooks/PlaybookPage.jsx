@@ -1,10 +1,10 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Clock, ShieldAlert, Terminal, CheckCircle, User } from 'lucide-react';
-import { playbooksData, stepsData } from '../../data/playbooks';
+import { playbooksData, stepsData } from '../../data/mock/playbooks';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 
-const PlaybookCard = () => {
+const PlaybookPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   
@@ -218,4 +218,4 @@ const PlaybookCard = () => {
   );
 };
 
-export default PlaybookCard;
+export default PlaybookPage;

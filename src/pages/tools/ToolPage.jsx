@@ -1,9 +1,9 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Terminal, CheckCircle2, AlertTriangle, List, Shield, Layout, Settings, BookOpen } from 'lucide-react';
-import { toolsData } from '../../data/tools';
+import { toolsData } from '../../data/mock/tools';
 import { motion } from 'framer-motion';
 
-const ToolCard = () => {
+const ToolPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   
@@ -191,4 +191,4 @@ const ToolCard = () => {
   );
 };
 
-export default ToolCard;
+export default ToolPage;

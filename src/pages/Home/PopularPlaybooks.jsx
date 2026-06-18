@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { playbooksData } from '../../data/playbooks';
-import Card from '../Playbooks/Card';
+import { playbooksData } from '../../data/mock/playbooks';
+import FeaturePlaybook from '../../components/cards/FeaturePlaybook';
 
 const PopularPlaybooks = () => {
   const topPlaybooks = playbooksData.slice(0, 3);
@@ -26,7 +26,7 @@ const PopularPlaybooks = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {topPlaybooks.map((playbook) => (
-            <Card key={playbook.id} playbook={playbook} />
+            <FeaturePlaybook key={playbook.id} playbook={playbook} />
           ))}
         </div>
 
