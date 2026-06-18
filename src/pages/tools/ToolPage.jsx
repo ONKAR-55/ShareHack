@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Terminal, CheckCircle2, AlertTriangle, List, Shield, Layout, Settings, BookOpen } from 'lucide-react';
+import { ArrowLeft, Terminal, CheckCircle2, AlertTriangle, List, Shield, Layout, Settings, BookOpen, Star } from 'lucide-react';
 import { toolsData } from '../../data/mock/tools';
 import { motion } from 'framer-motion';
 
@@ -37,11 +37,16 @@ const ToolPage = () => {
               {tool.difficulty}
             </span>
           </div>
-          {tool.officialWebsite && (
-            <a href={tool.officialWebsite} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-red-400 hover:text-red-300 font-medium bg-red-500/10 px-4 py-1.5 rounded-full border border-red-500/20">
-               Official Website
-            </a>
-          )}
+          <div className="flex gap-3 items-center">
+            {tool.officialWebsite && (
+              <a href={tool.officialWebsite} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-red-400 hover:text-red-300 font-medium bg-red-500/10 px-4 py-1.5 rounded-full border border-red-500/20">
+                 Official Website
+              </a>
+            )}
+            <button className="flex items-center gap-1.5 px-3 py-1.5 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-400 rounded-full border border-yellow-500/20 transition-colors text-sm font-semibold">
+              <Star size={16} /> Rate
+            </button>
+          </div>
         </div>
         
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">{tool.name}</h1>

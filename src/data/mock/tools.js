@@ -137,3 +137,33 @@ export const toolsData = [
     commonTasks: ["Intercept Traffic", "Manual Manipulation"]
   },
 ];
+
+export const userSubmittedTools = [
+  {
+    id: "katana",
+    name: "Katana",
+    category: "Crawling",
+    difficulty: "Intermediate",
+    shortDescription: "A next-generation crawling and spidering framework.",
+    status: "Pending",
+    submittedAt: "3 days ago"
+  },
+  {
+    id: "sqlmap",
+    name: "SQLMap",
+    category: "Web Testing",
+    difficulty: "Advanced",
+    shortDescription: "Automatic SQL injection and database takeover tool.",
+    status: "Approved",
+    submittedAt: "2 weeks ago"
+  },
+  {
+    id: "custom-fuzzer",
+    name: "MyCustomFuzzer",
+    category: "Fuzzing",
+    difficulty: "Beginner",
+    shortDescription: "A simple fuzzer for testing basic inputs.",
+    status: "Rejected",
+    submittedAt: "1 month ago"
+  }
+];

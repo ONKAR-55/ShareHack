@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Terminal, ChevronRight, CheckCircle, User } from 'lucide-react';
+import { Terminal, ChevronRight, CheckCircle, User, Bookmark } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const FeatureCard = ({ tool }) => {
@@ -26,8 +26,17 @@ const FeatureCard = ({ tool }) => {
             {tool.difficulty}
           </span>
         </div>
-        <div className="p-1.5 bg-red-500/10 text-red-400 rounded-md group-hover:bg-red-500/20 transition-colors shrink-0">
-          <Terminal size={16} />
+        <div className="flex gap-2 shrink-0 ml-2">
+          <button 
+            onClick={(e) => { e.stopPropagation(); /* handle save */ }} 
+            className="p-1.5 bg-gray-800/80 text-gray-400 hover:text-red-400 rounded-md hover:bg-gray-700 transition-colors"
+            title="Save Tool"
+          >
+            <Bookmark size={16} />
+          </button>
+          <div className="p-1.5 bg-red-500/10 text-red-400 rounded-md group-hover:bg-red-500/20 transition-colors">
+            <Terminal size={16} />
+          </div>
         </div>
       </div>
 

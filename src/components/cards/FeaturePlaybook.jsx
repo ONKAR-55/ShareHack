@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { BookOpen, ChevronRight, CheckCircle, User } from 'lucide-react';
+import { BookOpen, ChevronRight, CheckCircle, User, Bookmark } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 const FeaturePlaybook = ({ playbook }) => {
@@ -32,8 +32,17 @@ const FeaturePlaybook = ({ playbook }) => {
             {playbook.isOfficial ? 'Official' : 'Community'}
           </span>
         </div>
-        <div className="p-2 bg-blue-500/10 text-blue-400 rounded-lg group-hover:bg-blue-500/20 transition-colors shrink-0 ml-2">
-          <BookOpen size={20} />
+        <div className="flex gap-2 shrink-0 ml-2">
+          <button 
+            onClick={(e) => { e.stopPropagation(); /* handle save */ }} 
+            className="p-2 bg-gray-800/80 text-gray-400 hover:text-blue-400 rounded-lg hover:bg-gray-700 transition-colors"
+            title="Save Playbook"
+          >
+            <Bookmark size={20} />
+          </button>
+          <div className="p-2 bg-blue-500/10 text-blue-400 rounded-lg group-hover:bg-blue-500/20 transition-colors">
+            <BookOpen size={20} />
+          </div>
         </div>
       </div>
       

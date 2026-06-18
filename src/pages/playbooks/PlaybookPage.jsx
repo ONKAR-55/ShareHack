@@ -1,5 +1,5 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Clock, ShieldAlert, Terminal, CheckCircle, User } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Clock, ShieldAlert, Terminal, CheckCircle, User, Star } from 'lucide-react';
 import { playbooksData, stepsData } from '../../data/mock/playbooks';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
@@ -61,10 +61,15 @@ const PlaybookPage = () => {
               {playbook.isOfficial ? 'Official Playbook' : 'Community Playbook'}
             </span>
           </div>
-          <span className="flex items-center gap-2 text-gray-400 font-medium">
-            <Clock size={18} />
-            Est. 2-4 Hours
-          </span>
+          <div className="flex items-center gap-4">
+            <span className="flex items-center gap-2 text-gray-400 font-medium">
+              <Clock size={18} />
+              Est. 2-4 Hours
+            </span>
+            <button className="flex items-center gap-1.5 px-3 py-1 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-400 rounded-lg border border-yellow-500/20 transition-colors text-sm font-semibold">
+              <Star size={16} /> Rate
+            </button>
+          </div>
         </div>
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight">{playbook.title}</h1>
         <p className="text-lg md:text-xl text-gray-400 leading-relaxed max-w-3xl">

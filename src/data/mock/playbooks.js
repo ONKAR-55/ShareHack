@@ -106,3 +106,28 @@ export const stepsData = [
       expectedOutput: ["Executive Summary", "Technical Details", "Remediation"]
     },
   ];
+
+export const userCreatedPlaybooks = [
+  {
+    id: 101,
+    title: "My Custom Recon Workflow",
+    description: "A fast and noisy reconnaissance playbook for initial target discovery.",
+    difficulty: "Intermediate",
+    category: "Information Gathering",
+    steps: 5,
+    isOfficial: false,
+    rating: 4.8,
+    saves: 124
+  },
+  {
+    id: 102,
+    title: "Quick XSS Check",
+    description: "Steps to quickly identify reflected XSS on a single endpoint.",
+    difficulty: "Beginner",
+    category: "Web Application",
+    steps: 3,
+    isOfficial: false,
+    rating: 4.2,
+    saves: 45
+  }
+];
