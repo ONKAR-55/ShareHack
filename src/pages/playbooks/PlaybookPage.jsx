@@ -1,6 +1,6 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Clock, ShieldAlert, Terminal, CheckCircle, User, Star } from 'lucide-react';
-import { playbooksData, stepsData } from '../../data/mock/playbooks';
+import { playbooksData, stepsData, userCreatedPlaybooks } from '../../data/mock/playbooks';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 
@@ -8,7 +8,10 @@ const PlaybookPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   
-  const playbook = playbooksData.find(p => p.id === parseInt(id)) || playbooksData[0];
+  const allPlaybooks = [...playbooksData, ...userCreatedPlaybooks];
+  // Parse the id to an integer, or use strict equality if id types vary.
+  // userCreatedPlaybooks use numbers for ids.
+  const playbook = allPlaybooks.find(p => p.id == id) || allPlaybooks[0];
 
   const storageKey = `sharehack_playbook_${id}_progress`;
   

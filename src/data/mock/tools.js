@@ -146,7 +146,32 @@ export const userSubmittedTools = [
     difficulty: "Intermediate",
     shortDescription: "A next-generation crawling and spidering framework.",
     status: "Pending",
-    submittedAt: "3 days ago"
+    submittedAt: "3 days ago",
+    installation: {
+      linux: "go install github.com/owasp-amass/amass/v2@latest",
+      windows: "Download binary from GitHub releases.",
+      mac: "brew tap owasp-amass/amass && brew install amass"
+      },
+    prerequisites: ["Basic understanding of Go", "Command line usage"],
+    commands: [
+      {
+        cmd: "katana -d example.com",
+        description: "Start crawling example.com"
+      },
+      {
+        cmd: "katana -u https://example.com -c config.yaml",
+        description: "Run crawling with custom configuration"
+      }
+    ],
+    expectedOutputs: ["Found URLs", "Sitemap", "HTML Reports"],
+    commonErrors: [
+      { error: "Command not found", solution: "Ensure Go is installed and added to PATH" },
+      { error: "Rate limit exceeded", solution: "Adjust delay settings in the configuration file" }
+    ],
+    workflowPosition: ["Discovery", "Crawling"],
+    usedInPlaybooks: ["Web Pentesting", "Reconnaissance"],
+    relatedTools: ["Gospider", "Hakrawler"],
+    commonTasks: ["URL Discovery", "Sitemap Generation"]
   },
   {
     id: "sqlmap",
@@ -154,8 +179,33 @@ export const userSubmittedTools = [
     category: "Web Testing",
     difficulty: "Advanced",
     shortDescription: "Automatic SQL injection and database takeover tool.",
-    status: "Approved",
-    submittedAt: "2 weeks ago"
+    status: "Approved", 
+    submittedAt: "2 weeks ago",
+    installation: {
+      linux: "pip install sqlmap",
+      windows: "pip install sqlmap",
+      mac: "pip install sqlmap"
+    },
+    prerequisites: ["Understanding of SQL", "OWASP Top 10"],
+    commands: [
+      {
+        cmd: "sqlmap -u 'http://target.com/page.php?id=1' --dbs",
+        description: "List all databases."
+      },
+      {
+        cmd: "sqlmap -u 'http://target.com/page.php?id=1' -D dbname --tables",
+        description: "List all tables in 'dbname'."
+      }
+    ],
+    expectedOutputs: ["Database Names", "Table Names", "Vulnerable Parameters"],
+    commonErrors: [
+      { error: "Injection flagged as False Positive", solution: "Use --level=5 and --risk=3 for aggressive testing." },
+      { error: "Cannot connect to DB", solution: "Try adding --tamper=space2comment to bypass basic WAFs." }
+    ],
+    workflowPosition: ["Manual Testing", "Vulnerability Analysis"],
+    usedInPlaybooks: ["Web Application Testing", "Database Security"],
+    relatedTools: ["NoSQLMap", "BlindSQLi"],
+    commonTasks: ["SQL Injection", "Database Enumeration"]
   },
   {
     id: "custom-fuzzer",
@@ -164,6 +214,31 @@ export const userSubmittedTools = [
     difficulty: "Beginner",
     shortDescription: "A simple fuzzer for testing basic inputs.",
     status: "Rejected",
-    submittedAt: "1 month ago"
+    submittedAt: "1 month ago",
+    installation: {
+      linux: "sudo apt install nmap",
+      windows: "Download installer from https://nmap.org/download.html",
+      mac: "brew install nmap"
+    },
+    prerequisites: ["Basic understanding of HTTP", "Wordlists (e.g., SecLists)"],
+    commands: [
+      {
+        cmd: "ffuf -w wordlist.txt -u http://target.com/FUZZ",
+        description: "Basic directory fuzzing."
+      },
+      {
+        cmd: "ffuf -w wordlist.txt -u http://target.com/ -H 'Host: FUZZ.target.com'",
+        description: "Virtual host fuzzing."
+      }
+    ],
+    expectedOutputs: ["Hidden Endpoints", "Virtual Hosts", "Interesting Parameters"],
+    commonErrors: [
+      { error: "Too many 403s", solution: "Filter out status codes using -fc 403." },
+      { error: "Missing wordlist", solution: "Ensure the path to your wordlist is correct." }
+    ],
+    workflowPosition: ["Content Discovery", "Fuzzing"],
+    usedInPlaybooks: ["Web Application Testing", "Bug Bounty"],
+    relatedTools: ["Gobuster", "Dirsearch"],
+    commonTasks: ["Directory Discovery", "Virtual Host Discovery"]
   }
 ];

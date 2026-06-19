@@ -1,13 +1,14 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Terminal, CheckCircle2, AlertTriangle, List, Shield, Layout, Settings, BookOpen, Star } from 'lucide-react';
-import { toolsData } from '../../data/mock/tools';
+import { toolsData, userSubmittedTools } from '../../data/mock/tools';
 import { motion } from 'framer-motion';
 
 const ToolPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   
-  const tool = toolsData.find(t => t.id === id) || toolsData[0];
+  const allTools = [...toolsData, ...userSubmittedTools];
+  const tool = allTools.find(t => t.id === id) || allTools[0];
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 py-8">

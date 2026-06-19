@@ -109,7 +109,7 @@ export const stepsData = [
 
 export const userCreatedPlaybooks = [
   {
-    id: 101,
+    id: 7,
     title: "My Custom Recon Workflow",
     description: "A fast and noisy reconnaissance playbook for initial target discovery.",
     difficulty: "Intermediate",

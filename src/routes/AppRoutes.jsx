@@ -16,6 +16,16 @@ import MyTools from '../pages/profile/MyTools';
 import Bookmarks from '../pages/profile/Bookmarks';
 import Settings from '../pages/profile/Settings';
 
+// Admin Imports
+import Admin from '../pages/Admin';
+import AdminDashboard from '../pages/admin/Dashboard';
+import ManageTools from '../pages/admin/ManageTools';
+import ManagePlaybooks from '../pages/admin/ManagePlaybooks';
+import ManageUsers from '../pages/admin/ManageUsers';
+import AdminUserProfile from '../pages/admin/AdminUserProfile';
+import AdminReports from '../pages/admin/Reports';
+import AdminSettings from '../pages/admin/Settings';
+
 const AppRoutes = () => {
   return (
     <Router>
@@ -36,6 +46,17 @@ const AppRoutes = () => {
             <Route path="tools" element={<MyTools />} />
             <Route path="bookmarks" element={<Bookmarks />} />
             <Route path="settings" element={<Settings />} />
+          </Route>
+
+          {/* Admin Routes */}
+          <Route path="admin" element={<Admin />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="tools" element={<ManageTools />} />
+            <Route path="playbooks" element={<ManagePlaybooks />} />
+            <Route path="users" element={<ManageUsers />} />
+            <Route path="users/:id" element={<AdminUserProfile />} />
+            <Route path="reports" element={<AdminReports />} />
+            <Route path="settings" element={<AdminSettings />} />
           </Route>
         </Route>
       </Routes>
