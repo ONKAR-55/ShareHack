@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, User } from 'lucide-react';
+import { Menu, X, User, LogIn } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useAuth } from '../../context/AuthContext';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const { user } = useAuth();
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -55,16 +57,25 @@ const Navbar = () => {
 
           {/* Profile Icon (Desktop) */}
           <div className="hidden md:block">
-            <Link
-              to="/profile"
-              className={`md:ml-90 p-2 rounded-full transition-colors inline-flex items-end border-2 border-purple-300 ${location.pathname === '/profile'
-                  ? 'bg-green-500/20 text-purple-400'
-                  : 'text-gray-300 hover:text-white hover:bg-gray-800'
-                }`}
-              title="Profile"
-            >
-              <User size={20} />
-            </Link>
+            {user ? (
+              <Link
+                to="/profile"
+                className={`md:ml-90 p-2 rounded-full transition-colors inline-flex items-end border-2 border-purple-300 ${location.pathname === '/profile'
+                    ? 'bg-green-500/20 text-purple-400'
+                    : 'text-gray-300 hover:text-white hover:bg-gray-800'
+                  }`}
+                title="Profile"
+              >
+                <User size={20} />
+              </Link>
+            ) : (
+              <Link
+                to="/auth/login"
+                className="md:ml-20 flex items-center gap-2 px-2 py-1 rounded-lg text-sm font-medium transition-colors bg-green-600 hover:bg-green-500 text-white"
+              >
+                <LogIn size={10} /> Sign In
+              </Link>
+            )}
           </div>
 
           {/* Mobile menu button */}
@@ -107,17 +118,28 @@ const Navbar = () => {
               );
             })}
             <div className="border-t border-gray-800 my-2 pt-2">
-              <Link
-                to="/profile"
-                className={`flex items-center gap-3 px-3 py-3 rounded-md text-base font-medium transition-colors ${location.pathname === '/profile'
-                    ? 'text-purple-400 bg-gray-900'
-                    : 'text-gray-300 hover:text-white hover:bg-gray-800'
-                  }`}
-                onClick={() => setIsOpen(false)}
-              >
-                <User size={20} />
-                Profile
-              </Link>
+              {user ? (
+                <Link
+                  to="/profile"
+                  className={`flex items-center gap-3 px-3 py-3 rounded-md text-base font-medium transition-colors ${location.pathname === '/profile'
+                      ? 'text-purple-400 bg-gray-900'
+                      : 'text-gray-300 hover:text-white hover:bg-gray-800'
+                    }`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  <User size={20} />
+                  Profile
+                </Link>
+              ) : (
+                <Link
+                  to="/auth/login"
+                  className="flex items-center gap-3 px-3 py-3 rounded-md text-base font-medium transition-colors text-gray-300 hover:text-white hover:bg-gray-800"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <LogIn size={20} />
+                  Sign In
+                </Link>
+              )}
             </div>
           </div>
         </motion.div>

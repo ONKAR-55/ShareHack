@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
 import { BookOpen, ChevronRight, CheckCircle, User, Bookmark } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 const FeaturePlaybook = ({ playbook }) => {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   return (
     <motion.div
@@ -34,7 +36,15 @@ const FeaturePlaybook = ({ playbook }) => {
         </div>
         <div className="flex gap-2 shrink-0 ml-2">
           <button 
-            onClick={(e) => { e.stopPropagation(); /* handle save */ }} 
+            onClick={(e) => { 
+              e.stopPropagation();
+              if (user) {
+                // save logic
+                alert('Playbook saved to profile!');
+              } else {
+                navigate('/auth/login');
+              }
+            }} 
             className="p-2 bg-gray-800/80 text-gray-400 hover:text-blue-400 rounded-lg hover:bg-gray-700 transition-colors"
             title="Save Playbook"
           >

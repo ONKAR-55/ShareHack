@@ -26,6 +26,14 @@ import AdminUserProfile from '../pages/admin/AdminUserProfile';
 import AdminReports from '../pages/admin/Reports';
 import AdminSettings from '../pages/admin/Settings';
 
+// Auth & Errors
+import Login from '../pages/auth/Login';
+import Register from '../pages/auth/Register';
+import NotFound from '../pages/errors/NotFound';
+import Unauthorized from '../pages/errors/Unauthorized';
+import Maintenance from '../pages/errors/Maintenance';
+import ProtectedRoute from '../components/ProtectedRoute';
+
 const AppRoutes = () => {
   return (
     <Router>
@@ -36,10 +44,26 @@ const AppRoutes = () => {
           <Route path="playbooks/:id" element={<PlaybookPage />} />
           <Route path="tools" element={<Tools />} />
           <Route path="tools/:id" element={<ToolPage />} />
-          <Route path="strategies" element={<Strategy />} />
-          <Route path="strategies/create-playbook" element={<CreatePlaybook />} />
-          <Route path="strategies/create-tool" element={<CreateTool />} />
-          <Route path="profile" element={<Profile />}>
+          <Route path="strategies" element={
+            <ProtectedRoute>
+              <Strategy />
+            </ProtectedRoute>
+          } />
+          <Route path="strategies/create-playbook" element={
+            <ProtectedRoute>
+              <CreatePlaybook />
+            </ProtectedRoute>
+          } />
+          <Route path="strategies/create-tool" element={
+            <ProtectedRoute>
+              <CreateTool />
+            </ProtectedRoute>
+          } />
+          <Route path="profile" element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }>
             <Route index element={<Overview />} />
             <Route path="strategies" element={<MyStrategies />} />
             <Route path="playbooks" element={<MyPlaybooks />} />
@@ -49,7 +73,11 @@ const AppRoutes = () => {
           </Route>
 
           {/* Admin Routes */}
-          <Route path="admin" element={<Admin />}>
+          <Route path="admin" element={
+            <ProtectedRoute requireAdmin={true}>
+              <Admin />
+            </ProtectedRoute>
+          }>
             <Route index element={<AdminDashboard />} />
             <Route path="tools" element={<ManageTools />} />
             <Route path="playbooks" element={<ManagePlaybooks />} />
@@ -59,6 +87,13 @@ const AppRoutes = () => {
             <Route path="settings" element={<AdminSettings />} />
           </Route>
         </Route>
+
+        {/* Standalone Routes (No MainLayout) */}
+        <Route path="/auth/login" element={<Login />} />
+        <Route path="/auth/register" element={<Register />} />
+        <Route path="/unauthorized" element={<Unauthorized />} />
+        <Route path="/maintenance" element={<Maintenance />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
   );

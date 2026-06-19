@@ -78,6 +78,9 @@ const Profile = () => {
               {link.name}
             </NavLink>
           ))}
+          <button className='px-3 py-1 border-t border-purple-400 rounded-4xl active:scale-96 cursor-pointer'>
+            Logout
+          </button>
         </motion.nav>
         
       </div>

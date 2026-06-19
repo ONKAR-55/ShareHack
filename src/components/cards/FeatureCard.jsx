@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
 import { Terminal, ChevronRight, CheckCircle, User, Bookmark } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
 
 const FeatureCard = ({ tool }) => {
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   return (
     <motion.div
@@ -28,7 +30,15 @@ const FeatureCard = ({ tool }) => {
         </div>
         <div className="flex gap-2 shrink-0 ml-2">
           <button 
-            onClick={(e) => { e.stopPropagation(); /* handle save */ }} 
+            onClick={(e) => { 
+              e.stopPropagation();
+              if (user) {
+                // save logic
+                alert('Tool saved to profile!');
+              } else {
+                navigate('/auth/login');
+              }
+            }} 
             className="p-1.5 bg-gray-800/80 text-gray-400 hover:text-red-400 rounded-md hover:bg-gray-700 transition-colors"
             title="Save Tool"
           >

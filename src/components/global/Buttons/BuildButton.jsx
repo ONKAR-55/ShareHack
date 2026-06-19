@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import * as Icons from 'lucide-react';
+import { useAuth } from '../../../context/AuthContext';
 
 const BuildButton = ({
   accentColor = "blue",
@@ -13,6 +14,17 @@ const BuildButton = ({
   iconName = "PlusCircle"
 }) => {
   const IconComponent = Icons[iconName];
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const handleClick = (e) => {
+    e.preventDefault();
+    if (user) {
+      navigate(linkTo);
+    } else {
+      navigate('/auth/login');
+    }
+  };
 
   // Theme definitions
   const themes = {
@@ -56,12 +68,12 @@ const BuildButton = ({
       <p className="text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
         {description}
       </p>
-      <Link to={linkTo}
+      <button onClick={handleClick}
         className={`${currentTheme.btnBg} ${currentTheme.btnHover} text-white font-semibold py-3 px-8 rounded-lg ${currentTheme.btnShadow} transition-all inline-flex items-center justify-center gap-2 mx-auto`}
         style={{ display: 'inline-flex' }}>
         {IconComponent && <IconComponent size={20} />}
         {buttonText}
-      </Link>
+      </button>
     </motion.div>
   );
 };

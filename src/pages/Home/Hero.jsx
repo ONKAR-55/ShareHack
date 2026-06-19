@@ -38,7 +38,7 @@ const Hero = () => {
                     transition={{ delay: 0.4, duration: 0.6 }}
                 >
                     <button
-                        onClick={() => navigate("/signup")}
+                        onClick={() => navigate("/auth/register")}
                         className="group relative inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold text-white bg-green-600 rounded-lg overflow-hidden transition-all duration-300 hover:bg-green-500 hover:shadow-[0_0_20px_rgba(34,197,94,0.4)]"
                     >
                         <span className="relative z-10 flex items-center gap-2">
