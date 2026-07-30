@@ -13,8 +13,8 @@ const router = express.Router();
 router.get('/', getPlaybooks);
 router.get('/:slug', getPlaybookBySlug);
 
-router.post('/create-playbook', protect, createPlaybook);
-router.patch('/update-playbook/:id', protect, updatePlaybook);
-router.delete('/delete-playbook/:id', protect, deletePlaybook);
+router.post('/', protect, createPlaybook);
+router.patch('/:id', protect, updatePlaybook);
+router.delete('/:id', protect, deletePlaybook);
 
 export default router;

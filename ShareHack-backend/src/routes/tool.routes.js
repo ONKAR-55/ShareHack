@@ -13,8 +13,8 @@ const router = express.Router();
 router.get('/', getTools);
 router.get('/:slug', getToolBySlug);
 
-router.post('/create-tool', protect, createTool);
-router.patch('/update-tool/:id', protect, updateTool);
-router.delete('/delete-tool/:id', protect, deleteTool);
+router.post('/', protect, createTool);
+router.patch('/:id', protect, updateTool);
+router.delete('/:id', protect, deleteTool);
 
 export default router;

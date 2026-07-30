@@ -17,7 +17,7 @@ export const register = async (req, res, next) => {
     });
   } catch (error) {
     if (error.name === 'ZodError') {
-      const message = error.errors.map((e) => e.message).join(', ');
+      const message = error.issues.map((e) => e.message).join(', ');
       return res.status(400).json({ message });
     }
     if (error.statusCode) {
@@ -38,7 +38,7 @@ export const login = async (req, res, next) => {
     });
   } catch (error) {
     if (error.name === 'ZodError') {
-      const message = error.errors.map((e) => e.message).join(', ');
+      const message = error.issues.map((e) => e.message).join(', ');
       return res.status(400).json({ message });
     }
     if (error.statusCode) {
@@ -71,7 +71,7 @@ export const updateProfile = async (req, res, next) => {
     });
   } catch (error) {
     if (error.name === 'ZodError') {
-      const message = error.errors.map((e) => e.message).join(', ');
+      const message = error.issues.map((e) => e.message).join(', ');
       return res.status(400).json({ message });
     }
     if (error.statusCode) {
@@ -89,7 +89,7 @@ export const changePassword = async (req, res, next) => {
     return res.status(200).json(result);
   } catch (error) {
     if (error.name === 'ZodError') {
-      const message = error.errors.map((e) => e.message).join(', ');
+      const message = error.issues.map((e) => e.message).join(', ');
       return res.status(400).json({ message });
     }
     if (error.statusCode) {

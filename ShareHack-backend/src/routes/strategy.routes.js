@@ -13,8 +13,8 @@ const router = express.Router();
 router.get('/', optionalAuth, getStrategies);
 router.get('/:slug', optionalAuth, getStrategyBySlug);
 
-router.post('/create-strategy', protect, createStrategy);
-router.patch('/update-strategy/:id', protect, updateStrategy);
-router.delete('/delete-strategy/:id', protect, deleteStrategy);
+router.post('/', protect, createStrategy);
+router.patch('/:id', protect, updateStrategy);
+router.delete('/:id', protect, deleteStrategy);
 
 export default router;

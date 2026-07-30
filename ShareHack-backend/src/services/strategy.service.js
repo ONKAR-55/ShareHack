@@ -19,7 +19,7 @@ export const getAllStrategies = async (query = {}, user = null) => {
 export const getStrategyBySlug = async (slug, user = null) => {
   const strategy = await Strategy.findOne({ slug })
     .populate('createdBy', 'username avatar')
-    .populate('steps.customTools', 'name slug');
+    .populate('steps.tools', 'name slug');
     
   if (!strategy) {
     const error = new Error('Strategy not found');
