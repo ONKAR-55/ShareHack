@@ -1,14 +1,32 @@
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Terminal, CheckCircle2, AlertTriangle, List, Shield, Layout, Settings, BookOpen, Star } from 'lucide-react';
-import { toolsData, userSubmittedTools } from '../../data/mock/tools';
 import { motion } from 'framer-motion';
+import { toolsService } from '../../services/tools.service';
 
 const ToolPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   
-  const allTools = [...toolsData, ...userSubmittedTools];
-  const tool = allTools.find(t => t.id === id) || allTools[0];
+  const [tool, setTool] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTool = async () => {
+      try {
+        const data = await toolsService.getToolBySlug(id);
+        setTool(data);
+      } catch (error) {
+        console.error("Failed to load tool", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchTool();
+  }, [id]);
+
+  if (loading) return <div className="w-full max-w-6xl mx-auto px-4 py-8 text-white text-center">Loading tool...</div>;
+  if (!tool) return <div className="w-full max-w-6xl mx-auto px-4 py-8 text-white text-center">Tool not found.</div>;
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 py-8">
@@ -70,24 +88,31 @@ const ToolPage = () => {
               <Settings className="text-red-500" /> Installation
             </h2>
             <div className="space-y-6">
-              <div>
-                <h3 className="text-gray-300 font-medium mb-2">Linux</h3>
-                <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 font-mono text-sm text-green-400 shadow-inner">
-                  {tool.installation.linux}
-                </div>
-              </div>
-              <div>
-                <h3 className="text-gray-300 font-medium mb-2">Windows</h3>
-                <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 font-mono text-sm text-gray-400 shadow-inner">
-                  {tool.installation.windows}
-                </div>
-              </div>
-              <div>
-                <h3 className="text-gray-300 font-medium mb-2">Mac</h3>
-                <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 font-mono text-sm text-green-400 shadow-inner">
-                  {tool.installation.mac}
-                </div>
-              </div>
+              {['linux', 'windows', 'macOS'].map(os => {
+                const installData = tool.installation?.[os];
+                // Check if there is actual installation data for this OS
+                if (!installData || (!installData.title && (!installData.steps || installData.steps.length === 0) && !installData.verificationCommand)) {
+                  return null;
+                }
+                
+                return (
+                  <div key={os}>
+                    <h3 className="text-gray-300 font-medium mb-2 capitalize">{os === 'macOS' ? 'Mac' : os}</h3>
+                    <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 font-mono text-sm text-green-400 shadow-inner space-y-2">
+                      {installData.title && <div className="text-gray-500 font-sans text-xs uppercase">{installData.title}</div>}
+                      {installData.steps?.map((step, idx) => (
+                        <div key={idx} className="break-all">{step}</div>
+                      ))}
+                      {installData.verificationCommand && (
+                        <div className="mt-2 pt-2 border-t border-gray-800/50">
+                          <span className="text-gray-500 font-sans text-xs uppercase block mb-1">Verify:</span>
+                          <span className="text-blue-400">{installData.verificationCommand}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </motion.section>
 
@@ -100,7 +125,7 @@ const ToolPage = () => {
               <Terminal className="text-red-500" /> Common Commands
             </h2>
             <div className="space-y-6">
-              {tool.commands.map((cmd, idx) => (
+              {tool.commands?.map((cmd, idx) => (
                 <div key={idx} className="bg-gray-950/80 border border-gray-800 rounded-lg overflow-hidden">
                   <div className="bg-gray-900 px-4 py-3 border-b border-gray-800 flex items-center gap-2">
                     <Terminal size={14} className="text-gray-500" />
@@ -124,7 +149,7 @@ const ToolPage = () => {
               <AlertTriangle className="text-yellow-500" /> Common Errors
             </h2>
             <div className="space-y-4">
-              {tool.commonErrors.map((err, idx) => (
+              {tool.commonErrors?.map((err, idx) => (
                 <div key={idx} className="bg-gray-950/80 border border-gray-800 rounded-lg p-5">
                   <h3 className="text-red-400 font-medium mb-2">{err.error}</h3>
                   <p className="text-gray-400 text-sm">
@@ -150,7 +175,7 @@ const ToolPage = () => {
               <List className="text-red-500" size={20} /> Prerequisites
             </h2>
             <ul className="space-y-3">
-              {tool.prerequisites.map((req, idx) => (
+              {tool.prerequisites?.map((req, idx) => (
                 <li key={idx} className="flex items-center gap-3 text-gray-400 text-sm">
                   <CheckCircle2 size={16} className="text-green-500 shrink-0" /> {req}
                 </li>
@@ -167,7 +192,7 @@ const ToolPage = () => {
               <Layout className="text-red-500" size={20} /> Expected Outputs
             </h2>
             <ul className="space-y-3">
-              {tool.expectedOutputs.map((out, idx) => (
+              {tool.expectedOutputs?.map((out, idx) => (
                 <li key={idx} className="flex items-center gap-3 text-gray-400 text-sm">
                   <CheckCircle2 size={16} className="text-green-500 shrink-0" /> {out}
                 </li>
@@ -184,9 +209,9 @@ const ToolPage = () => {
               <BookOpen className="text-blue-500" size={20} /> Used In Playbooks
             </h2>
             <div className="flex flex-wrap gap-2">
-              {tool.usedInPlaybooks.map((pb, idx) => (
+              {tool.usedInPlaybooks?.map((pb, idx) => (
                 <span key={idx} className="px-3 py-1.5 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-lg text-sm transition-colors cursor-default">
-                  {pb}
+                  {pb.title || pb.name || pb}
                 </span>
               ))}
             </div>

@@ -1,43 +1,63 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Users, BookOpen, Terminal, AlertCircle, CheckCircle, XCircle, Eye, Edit, Trash2 } from 'lucide-react';
-import { mockUsers } from '../../data/mock/userProfile';
-import { playbooksData, userCreatedPlaybooks } from '../../data/mock/playbooks';
-import { toolsData, userSubmittedTools } from '../../data/mock/tools';
+import { Users, BookOpen, Terminal, AlertCircle, CheckCircle, XCircle, Eye, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { adminService } from '../../services/admin.service';
 
 const Dashboard = () => {
-  const totalUsers = mockUsers.length;
-  const totalPlaybooks = playbooksData.length + userCreatedPlaybooks.length;
-  const totalTools = toolsData.length + userSubmittedTools.length;
-
-  const pendingTools = userSubmittedTools.filter(t => t.status === 'Pending');
-  const pendingPlaybooks = userCreatedPlaybooks.filter(p => !p.isOfficial); // Let's treat unofficial playbooks as needing review for demo
-  const pendingReviews = pendingTools.length + pendingPlaybooks.length;
-
-  const statCards = [
-    { title: "Total Users", value: totalUsers, icon: <Users size={20} /> },
-    { title: "Total Playbooks", value: totalPlaybooks, icon: <BookOpen size={20} /> },
-    { title: "Total Tools", value: totalTools, icon: <Terminal size={20} /> },
-    { title: "Pending Reviews", value: pendingReviews, icon: <AlertCircle size={20} className="text-yellow-500" /> },
-  ];
-
+  const [stats, setStats] = useState({ users: 0, playbooks: 0, tools: 0, strategies: 0, pendingContent: 0 });
+  const [pendingTools, setPendingTools] = useState([]);
+  const [pendingPlaybooks, setPendingPlaybooks] = useState([]);
+  const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
-  const allToolsInitial = [
-    ...toolsData.map(t => ({ ...t, status: 'Approved', type: 'Official' })),
-    ...userSubmittedTools.map(t => ({ ...t, type: 'User Submitted' }))
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const statsData = await adminService.getStats();
+        setStats({
+          users: statsData.users,
+          playbooks: statsData.playbooks.total,
+          tools: statsData.tools.total,
+          strategies: statsData.strategies.total,
+          pendingContent: statsData.tools.pending + statsData.strategies.pending
+        });
+
+        const contentData = await adminService.getPendingContent();
+        setPendingTools(contentData.tools || []);
+        // In this implementation, strategies are used as playbooks pending content
+        setPendingPlaybooks(contentData.strategies || []); 
+      } catch (error) {
+        console.error("Failed to load admin dashboard data", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, []);
+
+  const handleStatusUpdate = async (type, id, status) => {
+    try {
+      await adminService.updateContentStatus(type, id, status);
+      if (type === 'tools') {
+        setPendingTools(pendingTools.filter(t => t._id !== id));
+      } else if (type === 'playbooks') {
+        setPendingPlaybooks(pendingPlaybooks.filter(p => p._id !== id));
+      }
+      setStats(prev => ({ ...prev, pendingContent: prev.pendingContent - 1 }));
+    } catch (error) {
+      console.error("Failed to update status", error);
+    }
+  };
+
+  if (loading) return <div className="text-white">Loading dashboard...</div>;
+
+  const statCards = [
+    { title: "Total Users", value: stats.users, icon: <Users size={20} /> },
+    { title: "Total Playbooks", value: stats.playbooks, icon: <BookOpen size={20} /> },
+    { title: "Total Tools", value: stats.tools, icon: <Terminal size={20} /> },
+    { title: "Pending Reviews", value: stats.pendingContent, icon: <AlertCircle size={20} className="text-yellow-500" /> },
   ];
-
-  const [tools, setTools] = useState(allToolsInitial);
-
-  const handleApprove = (id) => {
-    setTools(tools.map(t => t.id === id ? { ...t, status: 'Approved' } : t));
-  };
-
-  const handleReject = (id) => {
-    setTools(tools.map(t => t.id === id ? { ...t, status: 'Rejected' } : t));
-  };
 
   return (
     <div className="space-y-8">
@@ -71,19 +91,19 @@ const Dashboard = () => {
             {pendingTools.length > 0 ? (
               <div className="space-y-3">
                 {pendingTools.map(tool => (
-                  <div key={tool.id} className="bg-gray-950 border border-gray-800 rounded-lg p-4 flex justify-between items-center">
+                  <div key={tool._id} className="bg-gray-950 border border-gray-800 rounded-lg p-4 flex justify-between items-center">
                     <div>
                       <h4 className="font-bold text-white text-sm">{tool.name}</h4>
                       <p className="text-xs text-gray-500">{tool.category}</p>
                     </div>
                     <div className='gap-2 flex flex-row items-center'>
-                      <button onClick={() => handleApprove(tool.id)} className="p-1.5 text-green-500 hover:bg-green-500/10 rounded transition-colors" title="Approve">
+                      <button onClick={() => handleStatusUpdate('tools', tool._id, 'Approved')} className="p-1.5 text-green-500 hover:bg-green-500/10 rounded transition-colors" title="Approve">
                         <CheckCircle size={16} />
                       </button>
-                      <button onClick={() => handleReject(tool.id)} className="p-1.5 text-red-500 hover:bg-red-500/10 rounded transition-colors" title="Reject">
+                      <button onClick={() => handleStatusUpdate('tools', tool._id, 'Rejected')} className="p-1.5 text-red-500 hover:bg-red-500/10 rounded transition-colors" title="Reject">
                         <XCircle size={16} />
                       </button>
-                      <button onClick={() => navigate(`/tools/${tool.id}`)} className='p-1.5 text-gray-400 hover:text-white hover:bg-gray-800 rounded transition-colors' title='View Tool'><Eye size={16} /></button>
+                      <button onClick={() => navigate(`/tools/${tool.slug}`)} className='p-1.5 text-gray-400 hover:text-white hover:bg-gray-800 rounded transition-colors' title='View Tool'><Eye size={16} /></button>
                     </div>
                   </div>
                 ))}
@@ -99,14 +119,19 @@ const Dashboard = () => {
             {pendingPlaybooks.length > 0 ? (
               <div className="space-y-3">
                 {pendingPlaybooks.map(pb => (
-                  <div key={pb.id} className="bg-gray-950 border border-gray-800 rounded-lg p-4 flex justify-between items-center">
+                  <div key={pb._id} className="bg-gray-950 border border-gray-800 rounded-lg p-4 flex justify-between items-center">
                     <div>
                       <h4 className="font-bold text-white text-sm">{pb.title}</h4>
-                      <p className="text-xs text-gray-500">by User</p>
+                      <p className="text-xs text-gray-500">by {pb.createdBy?.username || 'Unknown'}</p>
                     </div>
                     <div className='gap-2 flex flex-row items-center'>
-                      <button onClick={() => navigate(`/playbooks/${pb.id}`)} className='p-1.5 text-gray-400 hover:text-white hover:bg-gray-800 rounded transition-colors' title='View Playbook'><Eye size={16} /></button>
-                      <button className='p-1.5 text-gray-400 hover:text-white hover:bg-gray-800 rounded transition-colors' title='Delete Playbook'><Trash2 size={16} /></button>
+                      <button onClick={() => handleStatusUpdate('playbooks', pb._id, 'Approved')} className="p-1.5 text-green-500 hover:bg-green-500/10 rounded transition-colors" title="Approve">
+                        <CheckCircle size={16} />
+                      </button>
+                      <button onClick={() => handleStatusUpdate('playbooks', pb._id, 'Rejected')} className="p-1.5 text-red-500 hover:bg-red-500/10 rounded transition-colors" title="Reject">
+                        <XCircle size={16} />
+                      </button>
+                      <button onClick={() => navigate(`/playbooks/${pb.slug}`)} className='p-1.5 text-gray-400 hover:text-white hover:bg-gray-800 rounded transition-colors' title='View Playbook'><Eye size={16} /></button>
                     </div>
                   </div>
                 ))}

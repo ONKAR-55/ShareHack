@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import { mockAuthData } from '../data/mock/Admindata';
+import { authService } from '../services/auth.service';
 
 const AuthContext = createContext();
 
@@ -12,37 +12,75 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check localStorage for mock auth state on load
-    const storedUser = localStorage.getItem('sharehack_mock_user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-    setLoading(false);
+    const initAuth = async () => {
+      const token = localStorage.getItem('sharehack_token');
+      if (token) {
+        try {
+          const profile = await authService.getProfile();
+          setUser(profile);
+        } catch (error) {
+          console.error('Failed to load profile:', error);
+          localStorage.removeItem('sharehack_token');
+        }
+      }
+      setLoading(false);
+    };
+
+    initAuth();
   }, []);
 
-  const login = (email, password) => {
-    // Mock login logic
-    if (email === mockAuthData.admin.email && password === mockAuthData.admin.password) {
-      setUser(mockAuthData.admin);
-      localStorage.setItem('sharehack_mock_user', JSON.stringify(mockAuthData.admin));
-      return { success: true, user: mockAuthData.admin };
-    } else if (email === mockAuthData.testUser.email && password === mockAuthData.testUser.password) {
-      setUser(mockAuthData.testUser);
-      localStorage.setItem('sharehack_mock_user', JSON.stringify(mockAuthData.testUser));
-      return { success: true, user: mockAuthData.testUser };
+  const login = async (email, password) => {
+    try {
+      const data = await authService.login({ email, password });
+      setUser(data.user);
+      localStorage.setItem('sharehack_token', data.token);
+      return { success: true, user: data.user };
+    } catch (error) {
+      return { 
+        success: false, 
+        message: error.response?.data?.message || 'Login failed. Please try again.' 
+      };
     }
-    return { success: false, message: 'Invalid credentials. Please try again.' };
+  };
+
+  const register = async (userData) => {
+    try {
+      const data = await authService.register(userData);
+      setUser(data.user);
+      localStorage.setItem('sharehack_token', data.token);
+      return { success: true, user: data.user };
+    } catch (error) {
+      return { 
+        success: false, 
+        message: error.response?.data?.message || 'Registration failed.' 
+      };
+    }
   };
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem('sharehack_mock_user');
+    localStorage.removeItem('sharehack_token');
+  };
+
+  const updateProfile = async (profileData) => {
+     try {
+       const data = await authService.updateProfile(profileData);
+       setUser(data);
+       return { success: true };
+     } catch(error) {
+       return {
+         success: false,
+         message: error.response?.data?.message || 'Failed to update profile'
+       };
+     }
   };
 
   const value = {
     user,
     login,
+    register,
     logout,
+    updateProfile,
     loading
   };
 

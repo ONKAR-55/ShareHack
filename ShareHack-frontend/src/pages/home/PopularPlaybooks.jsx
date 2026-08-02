@@ -1,11 +1,27 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { playbooksData } from '../../data/mock/playbooks';
 import FeaturePlaybook from '../../components/cards/FeaturePlaybook';
+import { playbooksService } from '../../services/playbooks.service';
 
 const PopularPlaybooks = () => {
-  const topPlaybooks = playbooksData.slice(0, 3);
+  const [topPlaybooks, setTopPlaybooks] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchPlaybooks = async () => {
+      try {
+        const data = await playbooksService.getPlaybooks();
+        setTopPlaybooks(data.slice(0, 3));
+      } catch (error) {
+        console.error("Failed to fetch playbooks", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchPlaybooks();
+  }, []);
 
   return (
     <section className="py-20 border-t border-gray-800 bg-gray-950/50 relative overflow-hidden">
@@ -24,11 +40,15 @@ const PopularPlaybooks = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {topPlaybooks.map((playbook) => (
-            <FeaturePlaybook key={playbook.id} playbook={playbook} />
-          ))}
-        </div>
+        {loading ? (
+          <div className="text-gray-400 text-center py-8">Loading playbooks...</div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {topPlaybooks.map((playbook) => (
+              <FeaturePlaybook key={playbook._id} playbook={playbook} />
+            ))}
+          </div>
+        )}
 
         <div className="mt-8 text-center md:hidden">
           <Link to="/playbooks" className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 font-medium transition-colors group">

@@ -13,7 +13,7 @@ const FeatureCard = ({ tool }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       whileHover={{ y: -5 }}
-      onClick={() => navigate(`/tools/${tool.id}`)}
+      onClick={() => navigate(`/tools/${tool.slug}`)}
       className="bg-gray-900/50 border border-gray-800 hover:border-red-500/50 rounded-xl p-5 backdrop-blur-sm transition-all duration-300 cursor-pointer flex flex-col h-full shadow-lg hover:shadow-[0_0_20px_rgba(239,68,68,0.15)] group"
     >
       <div className="flex justify-between items-start mb-3">
@@ -25,7 +25,7 @@ const FeatureCard = ({ tool }) => {
               tool.difficulty === 'Intermediate' ? 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20' :
                 'bg-red-500/10 text-red-400 border border-red-500/20'
             }`}>
-            {tool.difficulty}
+            {tool.difficulty || 'All Levels'}
           </span>
         </div>
         <div className="flex gap-2 shrink-0 ml-2">
@@ -53,9 +53,9 @@ const FeatureCard = ({ tool }) => {
       <h3 className="text-xl font-bold text-white mb-2 group-hover:text-red-400 transition-colors">{tool.name}</h3>
 
       <div className="mt-2 text-sm text-gray-400 grow">
-        <span className="text-gray-500 font-semibold block mb-1">Used For:</span>
+        <span className="text-gray-500 font-semibold block mb-1">Tags:</span>
         <ul className="list-disc list-inside space-y-0.5 ml-1">
-          {tool.commonTasks.slice(0, 2).map((task, idx) => (
+          {tool.tags?.slice(0, 2).map((task, idx) => (
             <li key={idx} className="truncate">{task}</li>
           ))}
         </ul>

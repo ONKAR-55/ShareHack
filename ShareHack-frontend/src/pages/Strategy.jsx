@@ -1,26 +1,41 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, Plus, ChevronDown, BookOpen, Terminal } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { categories } from '../data/mock/Categories';
-import StrategyPlaybook from './strategy/StrategyPlaybook';
-import StrategyTool from './strategy/StrategyTool';
-import { playbooksData } from '../data/mock/playbooks';
-import { toolsData } from '../data/mock/tools';
+import { Search, Filter, Plus, ChevronDown } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { categories } from '../constants/categories';
+import { strategiesService } from '../services/strategies.service';
+import { useAuth } from '../context/AuthContext';
 
 const Strategy = () => {
-  const [activeTab, setActiveTab] = useState("My Playbooks");
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [strategies, setStrategies] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
-  // Use mock data to show layout. Later this will be fetched for specific user
-  const userPlaybooks = playbooksData.slice(0, 2); 
-  const userTools = toolsData.slice(0, 2);
+  const { user } = useAuth();
+  
+  useEffect(() => {
+    const fetchStrategies = async () => {
+      try {
+        // If user is logged in, only fetch their strategies as requested
+        const params = user ? { createdBy: user._id } : {};
+        const data = await strategiesService.getStrategies(params);
+        setStrategies(data);
+      } catch (error) {
+        console.error("Failed to load strategies", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchStrategies();
+  }, [user]);
 
-  const filteredItems = activeTab === "My Playbooks" 
-    ? userPlaybooks.filter(pb => (activeCategory === "All" || pb.category === activeCategory) && pb.title.toLowerCase().includes(searchQuery.toLowerCase()))
-    : userTools.filter(tool => (activeCategory === "All" || tool.category === activeCategory) && tool.name.toLowerCase().includes(searchQuery.toLowerCase()));
+  const filteredItems = strategies.filter(strategy => 
+    (activeCategory === "All" || strategy.category === activeCategory) && 
+    (strategy.title.toLowerCase().includes(searchQuery.toLowerCase()) || strategy.shortDescription.toLowerCase().includes(searchQuery.toLowerCase()))
+  );
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 py-8 flex flex-col min-h-full">
@@ -29,21 +44,15 @@ const Strategy = () => {
         <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center mb-6">
           <div>
             <h1 className="text-4xl font-bold text-white mb-2">Strategies</h1>
-            <p className="text-gray-400">Manage and create your custom playbooks and tools.</p>
+            <p className="text-gray-400">Discover custom workflows and methodologies shared by the community.</p>
           </div>
           
           <div className="flex flex-wrap gap-3">
             <Link 
-              to="/strategies/create-playbook"
+              to="/strategies/create-strategy"
               className="bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(147,51,234,0.3)] font-medium"
             >
               <Plus size={18} /> Create Strategy
-            </Link>
-            <Link 
-              to="/strategies/create-tool"
-              className="bg-gray-800 hover:bg-gray-700 border border-gray-700 text-purple-400 px-4 py-2 rounded-lg flex items-center gap-2 transition-colors font-medium"
-            >
-              <Plus size={18} /> Create Tool
             </Link>
           </div>
         </div>
@@ -54,101 +63,114 @@ const Strategy = () => {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
             <input 
               type="text" 
-              placeholder={`Search ${activeTab.toLowerCase()}...`}
+              placeholder={`Search strategies...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full bg-gray-900 border border-gray-700 focus:border-purple-500 rounded-lg py-2 pl-10 pr-4 text-white outline-none transition-colors"
             />
           </div>
+          
           <button 
             onClick={() => setIsFilterOpen(!isFilterOpen)}
-            className={`border px-4 py-2 rounded-lg flex items-center gap-2 transition-colors ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg border transition-colors ${
               isFilterOpen 
-                ? 'bg-purple-500/10 text-purple-400 border-purple-500/30' 
-                : 'bg-gray-800 hover:bg-gray-700 border-gray-700 text-white'
+                ? 'bg-purple-500/20 border-purple-500 text-purple-400' 
+                : 'bg-gray-900 border-gray-700 text-gray-300 hover:bg-gray-800'
             }`}
           >
             <Filter size={18} />
-            <span className="hidden sm:inline">Categories</span>
+            <span>Filters</span>
             <ChevronDown size={16} className={`transition-transform ${isFilterOpen ? 'rotate-180' : ''}`} />
           </button>
         </div>
 
-        {/* Expandable Categories Tray */}
+        {/* Filter Panel */}
         <AnimatePresence>
           {isFilterOpen && (
             <motion.div 
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden"
+              className="overflow-hidden mb-6"
             >
-              <div className="bg-gray-900/50 border border-gray-800 rounded-xl p-4 flex flex-wrap gap-2 mb-4">
-                {categories.map((category) => (
-                  <button
-                    key={category}
-                    onClick={() => setActiveCategory(category)}
-                    className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all ${
-                      activeCategory === category 
-                        ? 'bg-purple-600 text-white shadow-[0_0_10px_rgba(147,51,234,0.3)] border border-purple-500' 
-                        : 'bg-gray-950 text-gray-400 border border-gray-800 hover:bg-gray-800 hover:text-white'
-                    }`}
-                  >
-                    {category}
-                  </button>
+              <div className="p-4 bg-gray-900/80 border border-gray-800 rounded-xl flex flex-wrap gap-2">
+                <button
+                  onClick={() => setActiveCategory("All")}
+                  className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                    activeCategory === "All" 
+                      ? 'bg-purple-600 text-white shadow-[0_0_10px_rgba(147,51,234,0.3)]' 
+                      : 'bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white'
+                  }`}
+                >
+                  All
+                </button>
+                {categories.map((cat, idx) => (
+                  cat !== "All" && (
+                    <button
+                      key={idx}
+                      onClick={() => setActiveCategory(cat)}
+                      className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors flex items-center gap-1.5 ${
+                        activeCategory === cat 
+                          ? 'bg-purple-600 text-white shadow-[0_0_10px_rgba(147,51,234,0.3)]' 
+                          : 'bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  )
                 ))}
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-
-        {/* Tabs */}
-        <div className="flex border-b border-gray-800 mt-4">
-          <button
-            onClick={() => setActiveTab("My Playbooks")}
-            className={`flex items-center gap-2 px-6 py-3 font-medium transition-all relative ${
-              activeTab === "My Playbooks" ? 'text-purple-400' : 'text-gray-400 hover:text-gray-200'
-            }`}
-          >
-            <BookOpen size={18} /> My Playbooks
-            {activeTab === "My Playbooks" && (
-              <motion.div layoutId="activeTabIndicator" className="absolute bottom-0 left-0 right-0 h-0.5 bg-purple-500" />
-            )}
-          </button>
-          <button
-            onClick={() => setActiveTab("My Tools")}
-            className={`flex items-center gap-2 px-6 py-3 font-medium transition-all relative ${
-              activeTab === "My Tools" ? 'text-purple-400' : 'text-gray-400 hover:text-gray-200'
-            }`}
-          >
-            <Terminal size={18} /> My Tools
-            {activeTab === "My Tools" && (
-              <motion.div layoutId="activeTabIndicator" className="absolute bottom-0 left-0 right-0 h-0.5 bg-purple-500" />
-            )}
-          </button>
-        </div>
       </div>
 
-      {/* Grid Content */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 grow">
-        {activeTab === "My Playbooks" ? (
-          filteredItems.map(pb => <StrategyPlaybook key={pb.id} playbook={pb} />)
-        ) : (
-          filteredItems.map(tool => <StrategyTool key={tool.id} tool={tool} />)
-        )}
-        
-        {filteredItems.length === 0 && (
-          <div className="col-span-full py-16 text-center text-gray-400 bg-gray-900/30 border border-gray-800 border-dashed rounded-2xl">
-            <p className="text-xl font-medium mb-4">No custom {activeTab.toLowerCase()} found.</p>
-            <Link 
-              to={activeTab === "My Playbooks" ? "/strategies/create-playbook" : "/strategies/create-tool"}
-              className="text-purple-400 hover:text-purple-300 font-medium"
+      {loading ? (
+        <div className="text-white text-center mt-20">Loading strategies...</div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 grow">
+          {filteredItems.map(strategy => (
+            <motion.div
+              key={strategy._id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -5 }}
+              onClick={() => navigate(`/strategies/${strategy.slug}`)}
+              className="bg-gray-900/50 border border-gray-800 hover:border-purple-500/50 rounded-2xl p-6 backdrop-blur-sm transition-all duration-300 cursor-pointer flex flex-col h-full shadow-lg group relative"
             >
-              + Create your first {activeTab === "My Playbooks" ? "Strategy" : "Tool"}
-            </Link>
-          </div>
-        )}
-      </div>
+              <div className="flex justify-between items-start mb-4">
+                <div className="flex gap-2 flex-wrap items-center">
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                    {strategy.category || "Custom"}
+                  </span>
+                </div>
+              </div>
+              
+              <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-purple-400 transition-colors pr-12">{strategy.title}</h3>
+              <p className="text-gray-400 text-sm mb-6 grow leading-relaxed">{strategy.shortDescription}</p>
+              
+              <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-800/50">
+                <span className="text-gray-500 text-sm font-medium">{strategy.steps?.length || 0} Steps</span>
+                <span className="flex items-center text-purple-400 text-sm font-medium">
+                  By {strategy.createdBy?.username || 'Unknown'}
+                </span>
+              </div>
+            </motion.div>
+          ))}
+          
+          {filteredItems.length === 0 && (
+            <div className="col-span-full py-16 text-center text-gray-400 bg-gray-900/30 border border-gray-800 border-dashed rounded-2xl">
+              <p className="text-xl font-medium">No strategies found matching your criteria.</p>
+              <button 
+                onClick={() => { setSearchQuery(""); setActiveCategory("All"); }}
+                className="mt-4 text-purple-400 hover:text-purple-300 underline"
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

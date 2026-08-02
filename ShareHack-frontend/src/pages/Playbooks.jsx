@@ -1,18 +1,37 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import FeaturePlaybook from '../components/cards/FeaturePlaybook';
 import FilterHeader from '../components/global/FilterHeader/FilterHeader';
 import BuildButton from '../components/global/Buttons/BuildButton';
-import { playbooksData } from '../data/mock/playbooks';
-import { categories } from '../data/mock/Categories';
+import { categories } from '../constants/categories';
+import { playbooksService } from '../services/playbooks.service';
 
 const Playbooks = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
-  const filteredPlaybooks = playbooksData.filter(pb => {
-    const matchesSearch = pb.title.toLowerCase().includes(searchQuery.toLowerCase()) || pb.description.toLowerCase().includes(searchQuery.toLowerCase());
+  const [playbooks, setPlaybooks] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchPlaybooks = async () => {
+      try {
+        const data = await playbooksService.getPlaybooks();
+        setPlaybooks(data);
+      } catch (error) {
+        console.error("Failed to load playbooks", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchPlaybooks();
+  }, []);
+
+  const filteredPlaybooks = playbooks.filter(pb => {
+    const matchesSearch = pb.title.toLowerCase().includes(searchQuery.toLowerCase()) || pb.shortDescription.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = activeCategory === "All" || pb.category === activeCategory;
     return matchesSearch && matchesCategory;
   });
+
+  if (loading) return <div className="text-white text-center mt-20">Loading playbooks...</div>;
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 py-8 flex flex-col min-h-full">

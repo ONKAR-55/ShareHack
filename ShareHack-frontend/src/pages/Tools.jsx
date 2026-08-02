@@ -1,18 +1,37 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import FeatureCard from '../components/cards/FeatureCard';
 import FilterHeader from '../components/global/FilterHeader/FilterHeader';
 import BuildButton from '../components/global/Buttons/BuildButton';
-import { toolsData } from '../data/mock/tools';
-import { categories } from '../data/mock/Categories'
+import { categories } from '../constants/categories';
+import { toolsService } from '../services/tools.service';
 
 const Tools = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
-  const filteredTools = toolsData.filter(tool => {
+  const [tools, setTools] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTools = async () => {
+      try {
+        const data = await toolsService.getTools();
+        setTools(data);
+      } catch (error) {
+        console.error("Failed to load tools", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchTools();
+  }, []);
+
+  const filteredTools = tools.filter(tool => {
     const matchesSearch = tool.name.toLowerCase().includes(searchQuery.toLowerCase()) || tool.shortDescription.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = activeCategory === "All" || tool.category === activeCategory;
     return matchesSearch && matchesCategory;
   });
+
+  if (loading) return <div className="text-white text-center mt-20">Loading tools...</div>;
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 py-8 flex flex-col min-h-full">

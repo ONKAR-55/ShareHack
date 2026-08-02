@@ -1,17 +1,35 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, Terminal } from 'lucide-react';
 import FeaturePlaybook from '../../components/cards/FeaturePlaybook';
 import FeatureCard from '../../components/cards/FeatureCard';
-import { playbooksData } from '../../data/mock/playbooks';
-import { toolsData } from '../../data/mock/tools';
+import { bookmarksService } from '../../services/bookmarks.service';
+import { useAuth } from '../../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 
 const Bookmarks = () => {
+  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState("Playbooks");
+  const [bookmarks, setBookmarks] = useState({ tools: [], playbooks: [], strategies: [] });
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
-  // Mock bookmarked data
-  const bookmarkedPlaybooks = playbooksData.slice(1, 3);
-  const bookmarkedTools = toolsData.slice(1, 4);
+  useEffect(() => {
+    const fetchBookmarks = async () => {
+      if (!user) return;
+      try {
+        const data = await bookmarksService.getBookmarks();
+        setBookmarks(data);
+      } catch (error) {
+        console.error("Failed to load bookmarks", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchBookmarks();
+  }, [user]);
+
+  if (loading) return <div className="text-gray-400">Loading bookmarks...</div>;
 
   return (
     <div className="space-y-6">
@@ -31,7 +49,7 @@ const Bookmarks = () => {
           }`}
         >
           <BookOpen size={18} />
-          Playbooks ({bookmarkedPlaybooks.length})
+          Playbooks ({bookmarks.playbooks?.length || 0})
           {activeTab === "Playbooks" && (
             <motion.div layoutId="profile_bookmarks_activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-yellow-500" />
           )}
@@ -43,7 +61,7 @@ const Bookmarks = () => {
           }`}
         >
           <Terminal size={18} />
-          Tools ({bookmarkedTools.length})
+          Tools ({bookmarks.tools?.length || 0})
           {activeTab === "Tools" && (
             <motion.div layoutId="profile_bookmarks_activeTab" className="absolute bottom-0 left-0 right-0 h-0.5 bg-yellow-500" />
           )}
@@ -58,13 +76,16 @@ const Bookmarks = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            className="space-y-6"
           >
-            {bookmarkedPlaybooks.map(pb => (
-              <FeaturePlaybook key={pb.id} playbook={pb} />
-            ))}
-            {bookmarkedPlaybooks.length === 0 && (
-              <p className="text-gray-500 col-span-full">No bookmarked playbooks found.</p>
+            {bookmarks.playbooks?.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {bookmarks.playbooks.map(pb => (
+                  <FeaturePlaybook key={pb._id} playbook={pb} />
+                ))}
+              </div>
+            ) : (
+              <div className="text-gray-400 bg-gray-900/50 p-6 rounded-xl border border-gray-800">No bookmarked playbooks.</div>
             )}
           </motion.div>
         ) : (
@@ -73,13 +94,16 @@ const Bookmarks = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6"
+            className="space-y-6"
           >
-            {bookmarkedTools.map(tool => (
-              <FeatureCard key={tool.id} tool={tool} />
-            ))}
-            {bookmarkedTools.length === 0 && (
-              <p className="text-gray-500 col-span-full">No bookmarked tools found.</p>
+            {bookmarks.tools?.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {bookmarks.tools.map(tool => (
+                  <FeatureCard key={tool._id} tool={tool} />
+                ))}
+              </div>
+            ) : (
+              <div className="text-gray-400 bg-gray-900/50 p-6 rounded-xl border border-gray-800">No bookmarked tools.</div>
             )}
           </motion.div>
         )}

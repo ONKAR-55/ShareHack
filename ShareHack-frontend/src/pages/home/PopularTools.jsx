@@ -1,11 +1,27 @@
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { toolsData } from '../../data/mock/tools';
 import FeatureCard from '../../components/cards/FeatureCard';
+import { toolsService } from '../../services/tools.service';
 
 const PopularTools = () => {
-  const topTools = toolsData.slice(0, 4);
+  const [topTools, setTopTools] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTools = async () => {
+      try {
+        const data = await toolsService.getTools();
+        setTopTools(data.slice(0, 4));
+      } catch (error) {
+        console.error("Failed to fetch tools", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchTools();
+  }, []);
 
   return (
     <motion.section
@@ -29,11 +45,15 @@ const PopularTools = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {topTools.map((tool) => (
-            <FeatureCard key={tool.id} tool={tool} />
-          ))}
-        </div>
+        {loading ? (
+          <div className="text-gray-400 text-center py-8">Loading tools...</div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {topTools.map((tool) => (
+              <FeatureCard key={tool._id} tool={tool} />
+            ))}
+          </div>
+        )}
 
         <div className="mt-8 text-center md:hidden">
           <Link to="/tools" className="inline-flex items-center gap-2 text-red-400 hover:text-red-300 font-medium transition-colors group">

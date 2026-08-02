@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowLeft, Save, Lock, Eye, EyeOff } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { categories } from '../../data/mock/Categories';
+import { categories } from '../../constants/categories';
 
 const isAuthenticated = true;
 

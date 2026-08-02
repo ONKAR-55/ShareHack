@@ -1,18 +1,33 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Save, UserX, Shield, Mail, Key, User } from 'lucide-react';
-import { userProfileData } from '../../data/mock/userProfile';
+import { useAuth } from '../../context/AuthContext';
+import { authService } from '../../services/auth.service';
 
 const Settings = () => {
+  const { user, login } = useAuth(); // login is usually exposed by AuthContext to update the stored user
+
   const [formData, setFormData] = useState({
-    username: userProfileData.username,
-    bio: userProfileData.bio,
-    email: userProfileData.email,
+    username: user?.username || '',
+    bio: user?.bio || '',
+    email: user?.email || '',
     isPublic: true,
   });
   
   const [errors, setErrors] = useState({});
   const [successMsg, setSuccessMsg] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      setFormData({
+        username: user.username || '',
+        bio: user.bio || '',
+        email: user.email || '',
+        isPublic: true,
+      });
+    }
+  }, [user]);
 
   const validate = () => {
     const newErrors = {};
@@ -22,18 +37,29 @@ const Settings = () => {
     if (!formData.email.trim()) newErrors.email = "Email is required";
     else if (!/^\S+@\S+\.\S+$/.test(formData.email)) newErrors.email = "Please enter a valid email";
     
-    if (formData.bio.length > 150) newErrors.bio = "Bio must be under 150 characters";
+    if (formData.bio?.length > 150) newErrors.bio = "Bio must be under 150 characters";
     
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault();
     if (validate()) {
-      setSuccessMsg("Settings saved successfully!");
-      setTimeout(() => setSuccessMsg(""), 3000);
-      // Backend API call goes here
+      setLoading(true);
+      try {
+        const response = await authService.updateProfile(formData);
+        if (response.user) {
+           // Optionally update the context here if your AuthContext exposes a method.
+        }
+        setSuccessMsg("Settings saved successfully!");
+        setTimeout(() => setSuccessMsg(""), 3000);
+      } catch (err) {
+        console.error("Failed to update profile", err);
+        setErrors({ submit: err.response?.data?.message || "Failed to update profile" });
+      } finally {
+        setLoading(false);
+      }
     }
   };
 

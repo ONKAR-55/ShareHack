@@ -1,9 +1,11 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { LayoutDashboard, BookOpen, Terminal, Bookmark, Settings, Activity } from 'lucide-react';
-import { userProfileData } from '../data/mock/userProfile';
+import { useAuth } from '../context/AuthContext';
 
 const Profile = () => {
+  const { user } = useAuth();
+  
   const navLinks = [
     { name: 'Overview', path: '/profile', icon: <LayoutDashboard size={18} />, exact: true },
     { name: 'My Strategies', path: '/profile/strategies', icon: <Activity size={18} /> },
@@ -12,6 +14,15 @@ const Profile = () => {
     { name: 'Bookmarks', path: '/profile/bookmarks', icon: <Bookmark size={18} /> },
     { name: 'Settings', path: '/profile/settings', icon: <Settings size={18} /> },
   ];
+
+  if (!user) return <div className="text-white text-center mt-20">Loading profile...</div>;
+
+  const joinDate = new Date(user.createdAt || Date.now()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  
+  // Calculate total bookmarks if populated
+  const totalBookmarks = (user.bookmarks?.tools?.length || 0) + 
+                         (user.bookmarks?.playbooks?.length || 0) + 
+                         (user.bookmarks?.strategies?.length || 0);
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row gap-8">
@@ -27,29 +38,17 @@ const Profile = () => {
           <div className="absolute top-0 left-0 w-full h-1.5 bg-linear-to-r from-purple-500 to-blue-500" />
           
           <div className="w-24 h-24 mx-auto bg-gray-800 rounded-full flex items-center justify-center text-5xl mb-4 border-4 border-gray-900 shadow-[0_0_15px_rgba(168,85,247,0.2)]">
-            {userProfileData.avatar}
+            🦊
           </div>
           
-          <h2 className="text-2xl font-bold text-white mb-1">{userProfileData.username}</h2>
-          <p className="text-purple-400 font-medium mb-1">{userProfileData.role}</p>
-          <p className="text-gray-500 text-sm mb-6">Joined: {userProfileData.joinedDate}</p>
+          <h2 className="text-2xl font-bold text-white mb-1">{user.username}</h2>
+          <p className="text-purple-400 font-medium mb-1 capitalize">{user.role}</p>
+          <p className="text-gray-500 text-sm mb-6">Joined: {joinDate}</p>
           
           <div className="grid grid-cols-2 gap-4 border-t border-gray-800 pt-6">
-            <div className="text-center">
-              <p className="text-3xl font-bold text-white mb-1">{userProfileData.stats.strategies}</p>
-              <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Strategies</p>
-            </div>
-            <div className="text-center">
-              <p className="text-3xl font-bold text-white mb-1">{userProfileData.stats.playbooks}</p>
-              <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Playbooks</p>
-            </div>
-            <div className="text-center">
-              <p className="text-3xl font-bold text-white mb-1">{userProfileData.stats.tools}</p>
-              <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Tools</p>
-            </div>
-            <div className="text-center">
-              <p className="text-3xl font-bold text-white mb-1">{userProfileData.stats.bookmarks}</p>
-              <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Bookmarks</p>
+            <div className="text-center col-span-2">
+              <p className="text-3xl font-bold text-white mb-1">{totalBookmarks}</p>
+              <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">Total Bookmarks</p>
             </div>
           </div>
         </motion.div>

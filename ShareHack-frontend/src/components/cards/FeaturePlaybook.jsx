@@ -13,7 +13,7 @@ const FeaturePlaybook = ({ playbook }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       whileHover={{ y: -5 }}
-      onClick={() => navigate(`/playbooks/${playbook.id}`)}
+      onClick={() => navigate(`/playbooks/${playbook.slug}`)}
       className="bg-gray-900/50 border border-gray-800 hover:border-blue-500/50 rounded-2xl p-6 backdrop-blur-sm transition-all duration-300 cursor-pointer flex flex-col h-full shadow-lg hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] group"
     >
       <div className="flex justify-between items-start mb-4">
@@ -57,10 +57,10 @@ const FeaturePlaybook = ({ playbook }) => {
       </div>
       
       <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">{playbook.title}</h3>
-      <p className="text-gray-400 text-sm mb-6 grow leading-relaxed">{playbook.description}</p>
+      <p className="text-gray-400 text-sm mb-6 grow leading-relaxed">{playbook.shortDescription || playbook.description}</p>
       
       <div className="flex items-center justify-between mt-auto pt-4 border-t border-gray-800/50">
-        <span className="text-gray-500 text-sm font-medium">{playbook.steps} Steps</span>
+        <span className="text-gray-500 text-sm font-medium">{playbook.steps?.length || 0} Steps</span>
         <span className="flex items-center text-blue-400 text-sm font-medium group-hover:translate-x-1 transition-transform">
           Start <ChevronRight size={16} className="ml-1" />
         </span>

@@ -1,17 +1,29 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Clock, ShieldAlert, Terminal, CheckCircle, User, Star } from 'lucide-react';
-import { playbooksData, stepsData, userCreatedPlaybooks } from '../../data/mock/playbooks';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
+import { playbooksService } from '../../services/playbooks.service';
 
 const PlaybookPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   
-  const allPlaybooks = [...playbooksData, ...userCreatedPlaybooks];
-  // Parse the id to an integer, or use strict equality if id types vary.
-  // userCreatedPlaybooks use numbers for ids.
-  const playbook = allPlaybooks.find(p => p.id == id) || allPlaybooks[0];
+  const [playbook, setPlaybook] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchPlaybook = async () => {
+      try {
+        const data = await playbooksService.getPlaybookBySlug(id);
+        setPlaybook(data);
+      } catch (error) {
+        console.error("Failed to load playbook", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchPlaybook();
+  }, [id]);
 
   const storageKey = `sharehack_playbook_${id}_progress`;
   
@@ -30,7 +42,10 @@ const PlaybookPage = () => {
     );
   };
 
-  const progressPercentage = (completedSteps.length / stepsData.length) * 100;
+  const progressPercentage = playbook?.steps?.length ? (completedSteps.length / playbook.steps.length) * 100 : 0;
+
+  if (loading) return <div className="w-full max-w-8xl mx-auto px-4 py-8 text-white text-center">Loading playbook...</div>;
+  if (!playbook) return <div className="w-full max-w-8xl mx-auto px-4 py-8 text-white text-center">Playbook not found.</div>;
 
   return (
     <div className="w-full max-w-8xl mx-auto px-4 py-8">
@@ -100,12 +115,12 @@ const PlaybookPage = () => {
             </div>
 
             <div className="space-y-2">
-              {stepsData.map((step, index) => {
+              {playbook.steps.map((step, index) => {
                 const isCompleted = completedSteps.includes(step.id);
                 return (
                   <div key={step.id} className="flex items-start gap-3 relative pb-4">
                     {/* Vertical Line for timeline effect */}
-                    {index !== stepsData.length - 1 && (
+                    {index !== playbook.steps.length - 1 && (
                       <div className={`absolute top-7 left-3 w-0.5 h-full -ml-px ${isCompleted ? 'bg-blue-500/50' : 'bg-gray-800'}`} />
                     )}
                     
@@ -140,7 +155,7 @@ const PlaybookPage = () => {
             Methodology Steps
           </h2>
           
-          {stepsData.map((step) => {
+          {playbook.steps?.map((step) => {
             const isCompleted = completedSteps.includes(step.id);
             return (
               <motion.div 
@@ -177,7 +192,7 @@ const PlaybookPage = () => {
                         Recommended Tools
                       </h4>
                       <div className="flex flex-wrap gap-2">
-                        {step.tools.map(tool => (
+                        {step.tools?.map(tool => (
                           <Link 
                             key={tool.id}
                             to={`/tools/${tool.id}`}
@@ -196,7 +211,7 @@ const PlaybookPage = () => {
                         Expected Output
                       </h4>
                       <ul className="space-y-2">
-                        {step.expectedOutput.map((output, idx) => (
+                        {step.expectedOutput?.map((output, idx) => (
                           <li key={idx} className="text-gray-400 text-sm flex items-center gap-2">
                             <span className="text-green-500/70 text-xs">✓</span> {output}
                           </li>

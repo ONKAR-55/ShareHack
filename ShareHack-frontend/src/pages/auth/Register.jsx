@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Mail, Lock, User as UserIcon, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { Mail, Lock, User as UserIcon, CheckCircle2, ShieldCheck, AlertCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 
 const Register = () => {
@@ -12,13 +13,15 @@ const Register = () => {
   const [codeSent, setCodeSent] = useState(false);
   const [verified, setVerified] = useState(false);
   
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
-  const { login } = useAuth(); // We'll just auto-login after register mockup
+  const { register } = useAuth(); 
 
   const handleSendCode = () => {
     if (email) {
       setCodeSent(true);
-      // In a real app, API call happens here
+      // Backend doesn't support email verification yet, bypassing for now
     }
   };
 
@@ -28,19 +31,32 @@ const Register = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError('');
+    
     if (password !== confirmPassword) {
-      alert("Passwords do not match");
+      setError("Passwords do not match");
       return;
     }
     if (!verified) {
-      alert("Please verify your email first.");
+      setError("Please verify your email first (mock: enter any 4 digits).");
       return;
     }
-    // Mock register success and navigate
-    alert("Registration successful! (Mock)");
-    navigate('/auth/login');
+
+    setIsLoading(true);
+    try {
+      const response = await register({ username: name, email, password });
+      if (response.success) {
+        navigate('/profile');
+      } else {
+        setError(response.message);
+      }
+    } catch (err) {
+      setError('Registration failed.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -50,6 +66,13 @@ const Register = () => {
           <h1 className="text-3xl font-bold text-white mb-2">Create Account</h1>
           <p className="text-gray-400 text-sm">Join the ShareHack community</p>
         </div>
+
+        {error && (
+          <div className="mb-6 p-3 bg-red-500/10 border border-red-500/20 rounded-lg flex items-start gap-2 text-red-500 text-sm">
+            <AlertCircle size={18} className="shrink-0 mt-0.5" />
+            <p>{error}</p>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
