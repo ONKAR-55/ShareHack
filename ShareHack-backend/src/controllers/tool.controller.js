@@ -29,6 +29,11 @@ export const createTool = async (req, res, next) => {
     // Optional raw fields
     if (req.body.commands) validatedData.commands = req.body.commands;
     if (req.body.installation) validatedData.installation = req.body.installation;
+    if (req.body.commonErrors) validatedData.commonErrors = req.body.commonErrors;
+    if (req.body.prerequisites) validatedData.prerequisites = req.body.prerequisites;
+    if (req.body.commonUseCases) validatedData.commonUseCases = req.body.commonUseCases;
+    if (req.body.workflowPosition) validatedData.workflowPosition = req.body.workflowPosition;
+    if (req.body.expectedOutputs) validatedData.expectedOutputs = req.body.expectedOutputs;
 
     const tool = await toolService.createTool(validatedData, req.user);
     console.log(tool);
@@ -52,6 +57,11 @@ export const updateTool = async (req, res, next) => {
     // Optional raw fields
     if (req.body.commands) validatedData.commands = req.body.commands;
     if (req.body.installation) validatedData.installation = req.body.installation;
+    if (req.body.commonErrors) validatedData.commonErrors = req.body.commonErrors;
+    if (req.body.prerequisites) validatedData.prerequisites = req.body.prerequisites;
+    if (req.body.commonUseCases) validatedData.commonUseCases = req.body.commonUseCases;
+    if (req.body.workflowPosition) validatedData.workflowPosition = req.body.workflowPosition;
+    if (req.body.expectedOutputs) validatedData.expectedOutputs = req.body.expectedOutputs;
 
     const tool = await toolService.updateTool(req.params.id, validatedData, req.user);
     return res.status(200).json(tool);

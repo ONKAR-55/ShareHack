@@ -50,12 +50,6 @@ const userSchema = new mongoose.Schema(
           ref: 'Playbook',
         },
       ],
-      strategies: [
-        {
-          type: mongoose.Schema.Types.ObjectId,
-          ref: 'Strategy',
-        },
-      ],
     },
     isVerified: {
       type: Boolean,

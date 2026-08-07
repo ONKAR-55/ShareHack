@@ -37,13 +37,13 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <a
-                  href="mailto:contact@example.com"
+                <Link
+                  to="/contact"
                   className="text-gray-400 hover:text-green-700 flex items-center gap-3 transition-colors"
                 >
                   <Mail size={15} />
                   <span>Contact</span>
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

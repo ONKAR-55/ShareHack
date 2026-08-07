@@ -62,6 +62,18 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('sharehack_token');
   };
 
+  const refreshUser = async () => {
+    const token = localStorage.getItem('sharehack_token');
+    if (token) {
+      try {
+        const profile = await authService.getProfile();
+        setUser(profile);
+      } catch (error) {
+        console.error('Failed to load profile on refresh:', error);
+      }
+    }
+  };
+
   const updateProfile = async (profileData) => {
      try {
        const data = await authService.updateProfile(profileData);
@@ -77,16 +89,24 @@ export const AuthProvider = ({ children }) => {
 
   const value = {
     user,
+    setUser,
     login,
     register,
     logout,
     updateProfile,
+    refreshUser,
     loading
   };
 
   return (
     <AuthContext.Provider value={value}>
-      {!loading && children}
+      {loading ? (
+        <div className="min-h-screen bg-gray-950 flex items-center justify-center">
+          <div className="w-16 h-16 border-4 border-gray-800 border-t-purple-500 rounded-full animate-spin"></div>
+        </div>
+      ) : (
+        children
+      )}
     </AuthContext.Provider>
   );
 };

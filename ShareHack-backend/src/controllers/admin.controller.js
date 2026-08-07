@@ -1,7 +1,6 @@
 import User from '../models/user.js';
 import Tool from '../models/tool.js';
 import Playbook from '../models/playbook.js';
-import Strategy from '../models/strategy.js';
 
 // --- USER MANAGEMENT ---
 
@@ -52,12 +51,11 @@ export const deleteUser = async (req, res, next) => {
 
 export const getPendingContent = async (req, res, next) => {
   try {
-    const [tools, strategies] = await Promise.all([
+    const [tools] = await Promise.all([
       Tool.find({ status: 'Pending' }).populate('createdBy', 'username').lean(),
-      Strategy.find({ status: 'Pending' }).populate('createdBy', 'username').lean(),
     ]);
 
-    res.status(200).json({ tools, strategies });
+    res.status(200).json({ tools });
   } catch (error) {
     next(error);
   }
@@ -75,10 +73,6 @@ export const updateContentStatus = async (req, res, next) => {
     let resource;
     if (type === 'tools') {
       resource = await Tool.findByIdAndUpdate(id, { status }, { new: true });
-    } else if (type === 'strategies') {
-      // For Strategy, 'Published' or 'Rejected' might be used
-      const strategyStatus = status === 'Approved' ? 'Published' : status;
-      resource = await Strategy.findByIdAndUpdate(id, { status: strategyStatus }, { new: true });
     } else {
       return res.status(400).json({ message: 'Invalid content type' });
     }
@@ -102,16 +96,12 @@ export const getDashboardStats = async (req, res, next) => {
       totalUsers,
       totalTools,
       totalPlaybooks,
-      totalStrategies,
-      pendingTools,
-      pendingStrategies
+      pendingTools
     ] = await Promise.all([
       User.countDocuments(),
       Tool.countDocuments(),
       Playbook.countDocuments(),
-      Strategy.countDocuments(),
-      Tool.countDocuments({ status: 'Pending' }),
-      Strategy.countDocuments({ status: 'Pending' })
+      Tool.countDocuments({ status: 'Pending' })
     ]);
 
     res.status(200).json({
@@ -122,10 +112,6 @@ export const getDashboardStats = async (req, res, next) => {
       },
       playbooks: {
         total: totalPlaybooks
-      },
-      strategies: {
-        total: totalStrategies,
-        pending: pendingStrategies
       }
     });
   } catch (error) {

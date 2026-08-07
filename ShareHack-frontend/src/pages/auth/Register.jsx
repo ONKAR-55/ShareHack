@@ -39,6 +39,15 @@ const Register = () => {
       setError("Passwords do not match");
       return;
     }
+    
+    // Strict email validation: Only alphanumeric, dots, underscores, dashes allowed in local part.
+    // Valid domains required. Forbids ', ||, ,, etc.
+    const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(email)) {
+      setError("Please enter a valid email address (e.g., yourname@gmail.com). Special characters like ', ||, , are not allowed.");
+      return;
+    }
+
     if (!verified) {
       setError("Please verify your email first (mock: enter any 4 digits).");
       return;

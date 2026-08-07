@@ -81,6 +81,8 @@ const MyTools = () => {
                 
                 <Link 
                   to={tool.status === 'Approved' ? `/tools/${tool.slug}` : '#'}
+                  target={tool.status === 'Approved' ? "_blank" : undefined}
+                  rel={tool.status === 'Approved' ? "noopener noreferrer" : undefined}
                   className={`flex items-center gap-2 px-4 py-2 bg-gray-800 rounded-lg transition-colors text-sm font-medium ${
                     tool.status === 'Approved' 
                       ? 'hover:bg-gray-700 text-gray-300 hover:text-white cursor-pointer' 

@@ -5,7 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 
 const FeaturePlaybook = ({ playbook }) => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, setUser } = useAuth();
 
   return (
     <motion.div
@@ -13,7 +13,7 @@ const FeaturePlaybook = ({ playbook }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       whileHover={{ y: -5 }}
-      onClick={() => navigate(`/playbooks/${playbook.slug}`)}
+      onClick={() => window.open(`/playbooks/${playbook.slug}`, '_blank')}
       className="bg-gray-900/50 border border-gray-800 hover:border-blue-500/50 rounded-2xl p-6 backdrop-blur-sm transition-all duration-300 cursor-pointer flex flex-col h-full shadow-lg hover:shadow-[0_0_20px_rgba(59,130,246,0.15)] group"
     >
       <div className="flex justify-between items-start mb-4">
@@ -36,19 +36,49 @@ const FeaturePlaybook = ({ playbook }) => {
         </div>
         <div className="flex gap-2 shrink-0 ml-2">
           <button 
-            onClick={(e) => { 
+            onClick={async (e) => { 
               e.stopPropagation();
               if (user) {
-                // save logic
-                alert('Playbook saved to profile!');
+                try {
+                  const isSaved = user.bookmarks?.playbooks?.includes(playbook._id);
+                  const { bookmarksService } = await import('../../services/bookmarks.service');
+                  if (isSaved) {
+                    await bookmarksService.removeBookmark('playbooks', playbook._id);
+                    setUser({
+                      ...user,
+                      bookmarks: {
+                        ...user.bookmarks,
+                        playbooks: user.bookmarks.playbooks.filter(id => id !== playbook._id)
+                      }
+                    });
+                  } else {
+                    await bookmarksService.addBookmark('playbooks', playbook._id);
+                    setUser({
+                      ...user,
+                      bookmarks: {
+                        ...user.bookmarks,
+                        playbooks: [...(user.bookmarks?.playbooks || []), playbook._id]
+                      }
+                    });
+                  }
+                } catch (err) {
+                  console.error('Failed to toggle bookmark', err);
+                }
               } else {
                 navigate('/auth/login');
               }
             }} 
-            className="p-2 bg-gray-800/80 text-gray-400 hover:text-blue-400 rounded-lg hover:bg-gray-700 transition-colors"
+            className={`p-2 rounded-lg transition-colors ${
+              user?.bookmarks?.playbooks?.includes(playbook._id) 
+                ? 'bg-blue-500/20 text-blue-400' 
+                : 'bg-gray-800/80 text-gray-400 hover:text-blue-400 hover:bg-gray-700'
+            }`}
             title="Save Playbook"
           >
-            <Bookmark size={20} />
+            <Bookmark 
+              size={20} 
+              fill={user?.bookmarks?.playbooks?.includes(playbook._id) ? "currentColor" : "none"} 
+            />
           </button>
           <div className="p-2 bg-blue-500/10 text-blue-400 rounded-lg group-hover:bg-blue-500/20 transition-colors">
             <BookOpen size={20} />

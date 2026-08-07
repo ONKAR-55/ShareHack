@@ -14,6 +14,12 @@ export const createToolSchema = z.object({
   githubRepository: z.string().url('Invalid URL').optional().or(z.literal('')),
   documentation: z.string().url('Invalid URL').optional().or(z.literal('')),
   commands: z.array(z.any()).min(1, 'At least one command is required'),
+  commonErrors: z.array(z.any()).optional(),
+  prerequisites: z.array(z.string()).optional(),
+  expectedOutputs: z.array(z.string()).optional(),
+  commonUseCases: z.array(z.string()).optional(),
+  workflowPosition: z.array(z.string()).optional(),
+  installation: z.any().optional(),
 });
 
 export const updateToolSchema = createToolSchema.partial();

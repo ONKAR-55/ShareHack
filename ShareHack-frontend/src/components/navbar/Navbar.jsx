@@ -17,8 +17,8 @@ const Navbar = () => {
     { name: 'Home', path: '/' },
     { name: 'Playbooks', path: '/playbooks' },
     { name: 'Tools', path: '/tools' },
-    { name: 'Strategies', path: '/strategies' },
-    { name: 'Community', path: '#' },
+    { name: 'Workspace', path: '/workspace' },
+    { name: 'Community', path: '/community' },
   ];
 
   return (

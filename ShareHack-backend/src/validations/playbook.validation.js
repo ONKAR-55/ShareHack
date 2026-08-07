@@ -25,6 +25,8 @@ export const createPlaybookSchema = z.object({
   }),
   estimatedTime: z.string().optional(),
   tags: z.array(z.string().trim()).optional(),
+  recommendedTools: z.array(z.string()).optional(),
+  customTools: z.array(z.string().trim()).optional(),
   steps: z.array(z.any()).optional(),
 });
 

@@ -59,7 +59,7 @@ const Overview = () => {
             </div>
             <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-gray-950 border border-gray-800 p-4 rounded-xl shadow">
               <div className="flex items-center justify-between space-x-2 mb-1">
-                <div className="font-bold text-white text-sm">Created new Strategy</div>
+                <div className="font-bold text-white text-sm">Created new Playbook</div>
                 <time className="font-mono text-xs text-purple-400">Just now</time>
               </div>
               <div className="text-gray-400 text-sm">You published "Advanced API Pentesting"</div>

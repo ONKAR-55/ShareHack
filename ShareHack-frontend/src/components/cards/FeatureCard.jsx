@@ -5,7 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 
 const FeatureCard = ({ tool }) => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, setUser } = useAuth();
 
   return (
     <motion.div
@@ -13,7 +13,7 @@ const FeatureCard = ({ tool }) => {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       whileHover={{ y: -5 }}
-      onClick={() => navigate(`/tools/${tool.slug}`)}
+      onClick={() => window.open(`/tools/${tool.slug}`, '_blank')}
       className="bg-gray-900/50 border border-gray-800 hover:border-red-500/50 rounded-xl p-5 backdrop-blur-sm transition-all duration-300 cursor-pointer flex flex-col h-full shadow-lg hover:shadow-[0_0_20px_rgba(239,68,68,0.15)] group"
     >
       <div className="flex justify-between items-start mb-3">
@@ -30,19 +30,49 @@ const FeatureCard = ({ tool }) => {
         </div>
         <div className="flex gap-2 shrink-0 ml-2">
           <button 
-            onClick={(e) => { 
+            onClick={async (e) => { 
               e.stopPropagation();
               if (user) {
-                // save logic
-                alert('Tool saved to profile!');
+                try {
+                  const isSaved = user.bookmarks?.tools?.includes(tool._id);
+                  const { bookmarksService } = await import('../../services/bookmarks.service');
+                  if (isSaved) {
+                    await bookmarksService.removeBookmark('tools', tool._id);
+                    setUser({
+                      ...user,
+                      bookmarks: {
+                        ...user.bookmarks,
+                        tools: user.bookmarks.tools.filter(id => id !== tool._id)
+                      }
+                    });
+                  } else {
+                    await bookmarksService.addBookmark('tools', tool._id);
+                    setUser({
+                      ...user,
+                      bookmarks: {
+                        ...user.bookmarks,
+                        tools: [...(user.bookmarks?.tools || []), tool._id]
+                      }
+                    });
+                  }
+                } catch (err) {
+                  console.error('Failed to toggle bookmark', err);
+                }
               } else {
                 navigate('/auth/login');
               }
             }} 
-            className="p-1.5 bg-gray-800/80 text-gray-400 hover:text-red-400 rounded-md hover:bg-gray-700 transition-colors"
+            className={`p-1.5 rounded-md transition-colors ${
+              user?.bookmarks?.tools?.includes(tool._id)
+                ? 'bg-red-500/20 text-red-400'
+                : 'bg-gray-800/80 text-gray-400 hover:text-red-400 hover:bg-gray-700'
+            }`}
             title="Save Tool"
           >
-            <Bookmark size={16} />
+            <Bookmark 
+              size={16} 
+              fill={user?.bookmarks?.tools?.includes(tool._id) ? "currentColor" : "none"} 
+            />
           </button>
           <div className="p-1.5 bg-red-500/10 text-red-400 rounded-md group-hover:bg-red-500/20 transition-colors">
             <Terminal size={16} />

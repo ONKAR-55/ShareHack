@@ -41,7 +41,7 @@ const MyPlaybooks = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {playbooks.map((pb, idx) => (
-            <Link to={`/playbooks/${pb.slug}`} key={pb._id}>
+            <Link to={`/playbooks/${pb.slug}`} key={pb._id} target="_blank" rel="noopener noreferrer">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -68,14 +68,8 @@ const MyPlaybooks = () => {
                 <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">{pb.title}</h3>
                 <p className="text-gray-400 text-sm mb-6 grow line-clamp-2">{pb.shortDescription || pb.description}</p>
                 
-                <div className="grid grid-cols-3 gap-4 border-t border-gray-800/50 pt-4">
-                  <div className="text-center">
-                    <div className="flex items-center justify-center gap-1 text-yellow-400 font-bold mb-1">
-                      <Star size={14} className="fill-yellow-400" /> {pb.rating || '0.0'}
-                    </div>
-                    <p className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold">Rating</p>
-                  </div>
-                  <div className="text-center border-l border-r border-gray-800/50">
+                <div className="grid grid-cols-2 gap-4 border-t border-gray-800/50 pt-4">
+                  <div className="text-center border-r border-gray-800/50">
                     <div className="flex items-center justify-center gap-1 text-blue-400 font-bold mb-1">
                       <Bookmark size={14} /> {pb.saves || 0}
                     </div>

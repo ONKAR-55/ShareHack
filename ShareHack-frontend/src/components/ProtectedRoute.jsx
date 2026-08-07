@@ -12,8 +12,8 @@ const ProtectedRoute = ({ children, requireAdmin = false }) => {
     return <Navigate to="/auth/login" state={{ from: location }} replace />;
   }
 
-  if (requireAdmin && user.role !== 'Admin') {
-    return <Navigate to="/unauthorized" replace />;
+  if (requireAdmin && user.role !== 'admin' && user.role !== 'Admin') {
+    return <Navigate to="/404" replace />;
   }
 
   return children;

@@ -74,10 +74,46 @@ This document lists all the available backend routes along with the necessary in
 - **Body (JSON):**
   ```json
   {
-    "name": "Nmap Scanner",
-    "shortDescription": "Network discovery tool",
+    "name": "Nmap",
+    "shortDescription": "Free and open-source network scanner.",
+    "description": "Nmap is a free and open-source utility for network discovery and security auditing. It uses raw IP packets to determine what hosts are available on the network.",
     "category": "Information Gathering",
-    "commands": [{ "title": "Scan Target", "command": "nmap target.com" }]
+    "difficulty": "Intermediate",
+    "officialWebsite": "https://nmap.org",
+    "installation": {
+      "linux": {
+        "title": "Linux Installation",
+        "steps": ["sudo apt update", "sudo apt install nmap"]
+      },
+      "windows": {
+        "title": "Windows Installation",
+        "steps": ["Download installer from https://nmap.org/download.html"]
+      },
+      "macOS": {
+        "title": "macOS Installation",
+        "steps": ["brew install nmap"]
+      }
+    },
+    "prerequisites": ["Root/Admin privileges (for some scans)", "Network connectivity"],
+    "commands": [
+      {
+        "title": "Basic Syn Scan",
+        "command": "nmap -sS target.com",
+        "description": "Performs a stealthy SYN scan."
+      },
+      {
+        "title": "Aggressive Scan",
+        "command": "nmap -A target.com",
+        "description": "Enables OS detection, version detection, script scanning, and traceroute."
+      }
+    ],
+    "commonErrors": [
+      {
+        "error": "You requested a scan type which requires root privileges.",
+        "cause": "SYN scans (-sS) manipulate raw sockets which only administrative users can do.",
+        "solution": "Run the command using sudo."
+      }
+    ]
   }
   ```
 
@@ -114,9 +150,37 @@ This document lists all the available backend routes along with the necessary in
 - **Body (JSON):**
   ```json
   {
-    "title": "Basic Web App Recon",
-    "shortDescription": "Step by step recon process",
-    "category": "Web Application"
+    "title": "Bug Bounty - Initial Recon",
+    "shortDescription": "Step by step recon process for bug bounty hunters.",
+    "description": "A comprehensive methodology for mapping out a target's external attack surface.",
+    "category": "Bug Bounty",
+    "estimatedTime": "120 mins",
+    "tags": ["recon", "bugbounty", "subdomains"],
+    "recommendedTools": ["64d1..."], 
+    "customTools": ["subfinder", "httpx"],
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "Subdomain Enumeration",
+        "description": [
+          "Run subfinder to discover passive subdomains.",
+          "Use amass for active and passive discovery."
+        ],
+        "expectedOutput": ["List of subdomains", "IP addresses"],
+        "recommendedTools": ["64d1..."],
+        "customTools": ["subfinder", "amass"]
+      },
+      {
+        "stepNumber": 2,
+        "title": "Live Host Probing",
+        "description": [
+          "Feed the subdomains into httpx to find live HTTP servers.",
+          "Save the results to a file for further directory fuzzing."
+        ],
+        "expectedOutput": ["List of live URLs"],
+        "customTools": ["httpx"]
+      }
+    ]
   }
   ```
 
@@ -135,38 +199,7 @@ This document lists all the available backend routes along with the necessary in
 
 ---
 
-## 4. Strategies Endpoints
 
-### Create Strategy
-- **URL:** `/api/strategies`
-- **Method:** `POST`
-- **Headers:** `Authorization: Bearer <token>`
-- **Body (JSON):**
-  ```json
-  {
-    "title": "My Bug Bounty Workflow",
-    "shortDescription": "My personal methodology",
-    "category": "Bug Bounty",
-    "visibility": "Public",
-    "steps": [{ "stepNumber": 1, "title": "Subdomain Enumeration" }]
-  }
-  ```
-
-### Get All Strategies
-- **URL:** `/api/strategies`
-- **Method:** `GET`
-- **Headers:** `Authorization: Bearer <token>` (Optional - will show private ones if they belong to you)
-
-### Get Strategy by Slug
-- **URL:** `/api/strategies/:slug`
-- **Method:** `GET`
-
-### Update / Delete Strategy
-- **URLs:** `/api/strategies/:id`
-- **Methods:** `PATCH`, `DELETE`
-- **Headers:** `Authorization: Bearer <token>`
-
----
 
 ## 5. Bookmarks Endpoints
 

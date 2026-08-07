@@ -1,14 +1,19 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { LayoutDashboard, BookOpen, Terminal, Bookmark, Settings, Activity } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const Profile = () => {
-  const { user } = useAuth();
+  const { user, logout, refreshUser } = useAuth();
+  const navigate = useNavigate();
+  
+  useEffect(() => {
+    refreshUser();
+  }, []);
   
   const navLinks = [
     { name: 'Overview', path: '/profile', icon: <LayoutDashboard size={18} />, exact: true },
-    { name: 'My Strategies', path: '/profile/strategies', icon: <Activity size={18} /> },
     { name: 'My Playbooks', path: '/profile/playbooks', icon: <BookOpen size={18} /> },
     { name: 'My Tools', path: '/profile/tools', icon: <Terminal size={18} /> },
     { name: 'Bookmarks', path: '/profile/bookmarks', icon: <Bookmark size={18} /> },
@@ -21,8 +26,7 @@ const Profile = () => {
   
   // Calculate total bookmarks if populated
   const totalBookmarks = (user.bookmarks?.tools?.length || 0) + 
-                         (user.bookmarks?.playbooks?.length || 0) + 
-                         (user.bookmarks?.strategies?.length || 0);
+                         (user.bookmarks?.playbooks?.length || 0);
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row gap-8">
@@ -77,7 +81,13 @@ const Profile = () => {
               {link.name}
             </NavLink>
           ))}
-          <button className='px-3 py-1 border-t border-purple-400 rounded-4xl active:scale-96 cursor-pointer'>
+          <button 
+            onClick={() => {
+              logout();
+              navigate('/');
+            }}
+            className='px-3 py-1 border border-purple-400 rounded-4xl active:scale-96 cursor-pointer text-gray-300 hover:text-white hover:bg-purple-500/10 mt-4 mx-4 mb-2'
+          >
             Logout
           </button>
         </motion.nav>

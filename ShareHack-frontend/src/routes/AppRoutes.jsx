@@ -3,19 +3,22 @@ import MainLayout from '../layouts/MainLayout';
 import Home from '../pages/Home';
 import Playbooks from '../pages/Playbooks';
 import Tools from '../pages/Tools';
-import Strategy from '../pages/Strategy';
+import Workspace from '../pages/Workspace';
 import Profile from '../pages/Profile';
 import ToolPage from '../pages/tools/ToolPage';
 import CreatePlaybook from '../components/forms/CreatePlaybook';
 import CreateTool from '../components/forms/CreateTool';
-import PlaybookPage from '../pages/Playbooks/PlaybookPage';
+import PlaybookPage from '../pages/playbooks/PlaybookPage';
 import Overview from '../pages/profile/Overview';
-import MyStrategies from '../pages/profile/MyStrategies';
 import MyPlaybooks from '../pages/profile/MyPlaybooks';
 import MyTools from '../pages/profile/MyTools';
 import Bookmarks from '../pages/profile/Bookmarks';
 import Settings from '../pages/profile/Settings';
-
+import Community from '../pages/Community';
+import Documentation from '../pages/Documentation';
+import Contact from '../pages/Contact';
+import PrivacyPolicy from '../pages/legal/PrivacyPolicy';
+import TermsOfService from '../pages/legal/TermsOfService';
 // Admin Imports
 import Admin from '../pages/Admin';
 import AdminDashboard from '../pages/admin/Dashboard';
@@ -44,17 +47,22 @@ const AppRoutes = () => {
           <Route path="playbooks/:id" element={<PlaybookPage />} />
           <Route path="tools" element={<Tools />} />
           <Route path="tools/:id" element={<ToolPage />} />
-          <Route path="strategies" element={
+          <Route path="community" element={<Community />} />
+          <Route path="docs" element={<Documentation />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="privacy" element={<PrivacyPolicy />} />
+          <Route path="terms" element={<TermsOfService />} />
+          <Route path="workspace" element={
             <ProtectedRoute>
-              <Strategy />
+              <Workspace />
             </ProtectedRoute>
           } />
-          <Route path="strategies/create-playbook" element={
+          <Route path="workspace/create-playbook" element={
             <ProtectedRoute>
               <CreatePlaybook />
             </ProtectedRoute>
           } />
-          <Route path="strategies/create-tool" element={
+          <Route path="workspace/create-tool" element={
             <ProtectedRoute>
               <CreateTool />
             </ProtectedRoute>
@@ -65,7 +73,6 @@ const AppRoutes = () => {
             </ProtectedRoute>
           }>
             <Route index element={<Overview />} />
-            <Route path="strategies" element={<MyStrategies />} />
             <Route path="playbooks" element={<MyPlaybooks />} />
             <Route path="tools" element={<MyTools />} />
             <Route path="bookmarks" element={<Bookmarks />} />

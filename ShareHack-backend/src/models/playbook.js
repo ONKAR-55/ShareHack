@@ -14,7 +14,7 @@ const playbookStatisticsSchema = new mongoose.Schema(
 const stepSchema = new mongoose.Schema({
   stepNumber: { type: Number, required: [true, 'Step number is required'] },
   title: { type: String, required: [true, 'Step title is required'], trim: true },
-  objective: { type: String, default: '', trim: true },
+  description: [{ type: String, trim: true }],
   expectedOutput: [{ type: String, trim: true }],
   recommendedTools: [
     {
@@ -22,6 +22,7 @@ const stepSchema = new mongoose.Schema({
       ref: 'Tool',
     },
   ],
+  customTools: [{ type: String, trim: true }],
 });
 
 // Main Playbook Schema
@@ -84,6 +85,7 @@ const playbookSchema = new mongoose.Schema(
         ref: 'Tool',
       },
     ],
+    customTools: [{ type: String, trim: true }],
 
     // Playbook Steps (Minimum one step required)
     steps: {

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Terminal, CheckCircle2, AlertTriangle, List, Shield, Layout, Settings, BookOpen, Star } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { ArrowLeft, Terminal, CheckCircle2, AlertTriangle, List, Shield, Layout, Settings, BookOpen, Star, Copy, Check, ChevronDown, ChevronUp } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { toolsService } from '../../services/tools.service';
 
 const ToolPage = () => {
@@ -10,12 +10,29 @@ const ToolPage = () => {
   
   const [tool, setTool] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [copiedCmdId, setCopiedCmdId] = useState(null);
+  const [isInstallExpanded, setIsInstallExpanded] = useState(false);
+
+  const copyToClipboard = (text, id) => {
+    navigator.clipboard.writeText(text);
+    setCopiedCmdId(id);
+    setTimeout(() => setCopiedCmdId(null), 2000);
+  };
 
   useEffect(() => {
     const fetchTool = async () => {
+      const cached = sessionStorage.getItem(`sharehack_tool_${id}`);
+      if (cached) {
+        setTool(JSON.parse(cached));
+        setLoading(false);
+      } else {
+        setLoading(true);
+      }
+
       try {
         const data = await toolsService.getToolBySlug(id);
         setTool(data);
+        sessionStorage.setItem(`sharehack_tool_${id}`, JSON.stringify(data));
       } catch (error) {
         console.error("Failed to load tool", error);
       } finally {
@@ -29,7 +46,7 @@ const ToolPage = () => {
   if (!tool) return <div className="w-full max-w-6xl mx-auto px-4 py-8 text-white text-center">Tool not found.</div>;
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 py-8">
+    <div className="w-full max-w-8xl mx-auto px-4 py-8">
       {/* Top Nav */}
       <button 
         onClick={() => navigate(-1)}
@@ -48,13 +65,6 @@ const ToolPage = () => {
             <span className="px-4 py-1.5 rounded-full text-xs font-semibold bg-gray-800 text-gray-300 border border-gray-700">
               {tool.category}
             </span>
-            <span className={`px-4 py-1.5 rounded-full text-xs font-semibold ${
-              tool.difficulty === 'Beginner' ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 
-              tool.difficulty === 'Intermediate' ? 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20' :
-              'bg-red-500/10 text-red-400 border border-red-500/20'
-            }`}>
-              {tool.difficulty}
-            </span>
           </div>
           <div className="flex gap-3 items-center">
             {tool.officialWebsite && (
@@ -62,9 +72,6 @@ const ToolPage = () => {
                  Official Website
               </a>
             )}
-            <button className="flex items-center gap-1.5 px-3 py-1.5 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-400 rounded-full border border-yellow-500/20 transition-colors text-sm font-semibold">
-              <Star size={16} /> Rate
-            </button>
           </div>
         </div>
         
@@ -84,36 +91,56 @@ const ToolPage = () => {
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
             className="bg-gray-900/30 border border-gray-800 rounded-xl p-6"
           >
-            <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2 border-b border-gray-800 pb-4">
-              <Settings className="text-red-500" /> Installation
-            </h2>
-            <div className="space-y-6">
-              {['linux', 'windows', 'macOS'].map(os => {
-                const installData = tool.installation?.[os];
-                // Check if there is actual installation data for this OS
-                if (!installData || (!installData.title && (!installData.steps || installData.steps.length === 0) && !installData.verificationCommand)) {
-                  return null;
-                }
-                
-                return (
-                  <div key={os}>
-                    <h3 className="text-gray-300 font-medium mb-2 capitalize">{os === 'macOS' ? 'Mac' : os}</h3>
-                    <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 font-mono text-sm text-green-400 shadow-inner space-y-2">
-                      {installData.title && <div className="text-gray-500 font-sans text-xs uppercase">{installData.title}</div>}
-                      {installData.steps?.map((step, idx) => (
-                        <div key={idx} className="break-all">{step}</div>
-                      ))}
-                      {installData.verificationCommand && (
-                        <div className="mt-2 pt-2 border-t border-gray-800/50">
-                          <span className="text-gray-500 font-sans text-xs uppercase block mb-1">Verify:</span>
-                          <span className="text-blue-400">{installData.verificationCommand}</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
+            <div 
+              className="flex items-center justify-between cursor-pointer group"
+              onClick={() => setIsInstallExpanded(!isInstallExpanded)}
+            >
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <Settings className="text-red-500" /> Installation
+              </h2>
+              <button className="text-gray-400 group-hover:text-white transition-colors p-1 rounded-md bg-gray-800/50 group-hover:bg-gray-700">
+                {isInstallExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+              </button>
             </div>
+            
+            <AnimatePresence>
+              {isInstallExpanded && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                  animate={{ height: 'auto', opacity: 1, marginTop: 24 }}
+                  exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                  className="overflow-hidden"
+                >
+                  <div className="space-y-6 pt-4 border-t border-gray-800">
+                    {['linux', 'windows', 'macOS'].map(os => {
+                      const installData = tool.installation?.[os];
+                      // Check if there is actual installation data for this OS
+                      if (!installData || (!installData.title && (!installData.steps || installData.steps.length === 0) && !installData.verificationCommand)) {
+                        return null;
+                      }
+                      
+                      return (
+                        <div key={os}>
+                          <h3 className="text-gray-300 font-medium mb-2 capitalize">{os === 'macOS' ? 'Mac' : os}</h3>
+                          <div className="bg-gray-950 border border-gray-800 rounded-lg p-4 font-mono text-sm text-green-400 shadow-inner space-y-2">
+                            {installData.title && <div className="text-gray-500 font-sans text-xs uppercase">{installData.title}</div>}
+                            {installData.steps?.map((step, idx) => (
+                              <div key={idx} className="break-all">{step}</div>
+                            ))}
+                            {installData.verificationCommand && (
+                              <div className="mt-2 pt-2 border-t border-gray-800/50">
+                                <span className="text-gray-500 font-sans text-xs uppercase block mb-1">Verify:</span>
+                                <span className="text-blue-400">{installData.verificationCommand}</span>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </motion.section>
 
           {/* Common Commands */}
@@ -122,14 +149,23 @@ const ToolPage = () => {
             className="bg-gray-900/30 border border-gray-800 rounded-xl p-6"
           >
             <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-2 border-b border-gray-800 pb-4">
-              <Terminal className="text-red-500" /> Common Commands
+              <Terminal className="text-red-500" /> Commands
             </h2>
             <div className="space-y-6">
               {tool.commands?.map((cmd, idx) => (
-                <div key={idx} className="bg-gray-950/80 border border-gray-800 rounded-lg overflow-hidden">
-                  <div className="bg-gray-900 px-4 py-3 border-b border-gray-800 flex items-center gap-2">
-                    <Terminal size={14} className="text-gray-500" />
-                    <code className="text-red-400 font-mono text-sm">{cmd.cmd}</code>
+                <div key={cmd.title} className="bg-gray-950/80 border border-gray-800 rounded-lg overflow-hidden">
+                  <div className="bg-gray-900 px-4 py-3 border-b border-gray-800 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 overflow-x-auto">
+                      <Terminal size={14} className="text-gray-500 shrink-0" />
+                      <code className="text-red-400 font-mono text-md whitespace-nowrap">{cmd.command}</code>
+                    </div>
+                    <button 
+                      onClick={() => copyToClipboard(cmd.command, cmd._id || idx)}
+                      className="p-1.5 bg-gray-800 hover:bg-gray-700 text-gray-400 hover:text-white rounded-md transition-colors shrink-0"
+                      title="Copy command"
+                    >
+                      {copiedCmdId === (cmd._id || idx) ? <Check size={14} className="text-green-500" /> : <Copy size={14} />}
+                    </button>
                   </div>
                   <div className="p-4 text-gray-400 text-sm">
                     <span className="text-gray-300 font-medium block mb-1">Description:</span>
@@ -198,23 +234,6 @@ const ToolPage = () => {
                 </li>
               ))}
             </ul>
-          </motion.section>
-
-          {/* Used In Playbooks */}
-          <motion.section 
-            initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}
-            className="bg-gray-900/50 border border-gray-800 rounded-xl p-6"
-          >
-            <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-              <BookOpen className="text-blue-500" size={20} /> Used In Playbooks
-            </h2>
-            <div className="flex flex-wrap gap-2">
-              {tool.usedInPlaybooks?.map((pb, idx) => (
-                <span key={idx} className="px-3 py-1.5 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-lg text-sm transition-colors cursor-default">
-                  {pb.title || pb.name || pb}
-                </span>
-              ))}
-            </div>
           </motion.section>
         </div>
       </div>

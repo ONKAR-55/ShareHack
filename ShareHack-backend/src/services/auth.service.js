@@ -68,17 +68,14 @@ export const loginService = async ({ email, password }) => {
   delete userObj.password;
 
   const mongoose = await import('mongoose');
-  const strategiesCount = await mongoose.default.model('Strategy').countDocuments({ createdBy: user._id });
   const playbooksCount = await mongoose.default.model('Playbook').countDocuments({ createdBy: user._id });
   const toolsCount = await mongoose.default.model('Tool').countDocuments({ createdBy: user._id });
 
   const bookmarksCount = 
-    (user.bookmarks?.strategies?.length || 0) + 
     (user.bookmarks?.playbooks?.length || 0) + 
     (user.bookmarks?.tools?.length || 0);
 
   userObj.stats = {
-    strategies: strategiesCount,
     playbooks: playbooksCount,
     tools: toolsCount,
     bookmarks: bookmarksCount
@@ -95,24 +92,20 @@ export const getProfileService = async (userId) => {
     throw error;
   }
 
-  const Strategy = import('mongoose').then(m => m.default.model('Strategy')).catch(() => null);
   const Playbook = import('mongoose').then(m => m.default.model('Playbook')).catch(() => null);
   const Tool = import('mongoose').then(m => m.default.model('Tool')).catch(() => null);
   
   // Or simpler, just use mongoose.model
   const mongoose = await import('mongoose');
-  const strategiesCount = await mongoose.default.model('Strategy').countDocuments({ createdBy: userId });
   const playbooksCount = await mongoose.default.model('Playbook').countDocuments({ createdBy: userId });
   const toolsCount = await mongoose.default.model('Tool').countDocuments({ createdBy: userId });
 
   const bookmarksCount = 
-    (user.bookmarks?.strategies?.length || 0) + 
     (user.bookmarks?.playbooks?.length || 0) + 
     (user.bookmarks?.tools?.length || 0);
 
   const userObj = user.toObject();
   userObj.stats = {
-    strategies: strategiesCount,
     playbooks: playbooksCount,
     tools: toolsCount,
     bookmarks: bookmarksCount
