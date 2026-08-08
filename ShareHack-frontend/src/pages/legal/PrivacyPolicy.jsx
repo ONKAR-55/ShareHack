@@ -20,26 +20,26 @@ const PrivacyPolicy = () => {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">What We Collect</h2>
+            <h2 className="text-2xl font-semibold text-white mb-4">Information We Collect</h2>
             <p className="mb-4">We collect the following information to provide and improve our services:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li><strong className="text-green-400">Username</strong>: Used for display and identification on the platform.</li>
-              <li><strong className="text-green-400">Email</strong>: Used for account management, password recovery, and important notifications.</li>
-              <li><strong className="text-green-400">Profile information</strong>: Any optional details you provide to enhance your public profile.</li>
-              <li><strong className="text-green-400">User-created tools</strong>: Information and configurations you submit regarding tools.</li>
-              <li><strong className="text-green-400">User-created playbooks</strong>: Workflows and guides you create and share.</li>
-              <li><strong className="text-green-400">Bookmarks</strong>: Items you save for quick access within the application.</li>
+              <li><strong className="text-green-600">Username</strong>: Used for display and identification on the platform.</li>
+              <li><strong className="text-green-600">Email</strong>: Used for account management, password recovery, and important notifications.</li>
+              <li><strong className="text-green-600">Profile information</strong>: Any optional details you provide to enhance your public profile.</li>
+              <li><strong className="text-green-600">User-created tools</strong>: Information and configurations you submit regarding tools.</li>
+              <li><strong className="text-green-600">User-created playbooks</strong>: Workflows and guides you create and share.</li>
+              <li><strong className="text-green-600">Bookmarks</strong>: Items you save for quick access within the application.</li>
             </ul>
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">What We Do Not Collect</h2>
-            <p className="mb-4">We respect your anonymity and strictly <strong>do not</strong> collect:</p>
+            <h2 className="text-2xl font-semibold text-white mb-4">What We Do Not ask for</h2>
+            <p className="mb-4">We respect your anonymity and strictly <strong>do not</strong> ask for:</p>
             <ul className="list-disc pl-6 space-y-2">
-              <li><strong className="text-red-400">Real name</strong>: We do not require or collect your legal name.</li>
-              <li><strong className="text-red-400">Government ID</strong>: We do not ask for passports, social security numbers, or other state-issued IDs.</li>
-              <li><strong className="text-red-400">Payment information</strong>: We do not collect credit card numbers or bank account details.</li>
-              <li><strong className="text-red-400">Sensitive personal information</strong>: We do not collect information regarding your race, religion, sexual orientation, or medical history.</li>
+              <li><strong className="text-red-600">Real name</strong>: We do not require or collect your legal name.</li>
+              <li><strong className="text-red-600">Government ID</strong>: We do not ask for passports, social security numbers, or other state-issued IDs.</li>
+              <li><strong className="text-red-600">Payment information</strong>: We do not collect credit card numbers or bank account details.</li>
+              <li><strong className="text-red-600">Sensitive personal information</strong>: We do not collect information regarding your race, religion, sexual orientation, or medical history.</li>
             </ul>
           </section>
 
@@ -61,9 +61,23 @@ const PrivacyPolicy = () => {
           </section>
 
           <section>
+            <h2 className="text-2xl font-semibold text-white mb-4">Third-Party Services</h2>
+            <p>
+              ShareHack may use trusted third-party services to provide hosting, authentication, file storage, analytics, or other functionality. These services only receive the information necessary to perform their intended purpose.
+            </p>
+          </section>
+
+          <section>
             <h2 className="text-2xl font-semibold text-white mb-4">Changes to this Policy</h2>
             <p>
-              We may update this Privacy Policy from time to time. We will notify you of any significant changes by posting the new policy on this page and updating the "Last updated" 07-08-2026.
+              We may update this Privacy Policy from time to time. We will notify you of any significant changes by posting the new policy on this page and updating the Last updated 07-08-2026.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-semibold text-white mb-4">Contact</h2>
+            <p>
+              If you have any questions about this Privacy Policy, please contact us.
             </p>
           </section>
         </div>

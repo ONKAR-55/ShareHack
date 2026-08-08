@@ -1,101 +1,70 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Book, Users, FileText, Code } from 'lucide-react';
+import { ShieldCheck, Book, Code } from 'lucide-react';
 
 const Documentation = () => {
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 py-12">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold text-white mb-4">ShareHack Documentation</h1>
-        <p className="text-gray-400 max-w-2xl mx-auto">Everything you need to know about using ShareHack, contributing to the community, and understanding our policies.</p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="w-full max-w-4xl mx-auto px-4 py-12">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="bg-gray-900/40 border border-gray-800 rounded-2xl p-8 md:p-12 shadow-xl relative overflow-hidden"
+      >
+        <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-green-500 to-blue-500" />
         
-        {/* Getting Started */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="bg-gray-900/40 border border-gray-800 rounded-2xl p-6 hover:border-green-500/50 transition-colors"
-        >
-          <Book className="text-green-500 mb-4" size={32} />
-          <h2 className="text-xl font-bold text-white mb-2">Getting Started</h2>
-          <p className="text-gray-400 text-sm mb-4">Learn how to navigate the platform, use your Workspace, and bookmark your favorite tools and playbooks.</p>
-          <ul className="space-y-2 text-sm text-gray-300">
-            <li><Link to="#" className="hover:text-green-400 transition-colors">• Navigating the Workspace</Link></li>
-            <li><Link to="#" className="hover:text-green-400 transition-colors">• Finding Tools & Playbooks</Link></li>
-            <li><Link to="#" className="hover:text-green-400 transition-colors">• Managing Bookmarks</Link></li>
-          </ul>
-        </motion.div>
+        <h1 className="text-4xl font-bold text-white mb-8">About ShareHack</h1>
+        
+        <div className="space-y-8 text-gray-300 leading-relaxed">
+          
+          <section>
+            <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-2">
+              <Book className="text-green-500" size={24} /> What is ShareHack?
+            </h2>
+            <p>
+              ShareHack is a centralized hub built to collect and spread cybersecurity knowledge from one place. We aim to break down silos and make security education accessible, collaborative, and structured. Whether you are a beginner learning the ropes or an experienced professional refining your methodologies, ShareHack provides the tools and guides you need.
+            </p>
+          </section>
 
-        {/* Contributing */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="bg-gray-900/40 border border-gray-800 rounded-2xl p-6 hover:border-blue-500/50 transition-colors"
-        >
-          <Code className="text-blue-500 mb-4" size={32} />
-          <h2 className="text-xl font-bold text-white mb-2">Contributing Guide</h2>
-          <p className="text-gray-400 text-sm mb-4">Discover how to share your own knowledge by submitting tools and creating detailed playbooks.</p>
-          <ul className="space-y-2 text-sm text-gray-300">
-            <li><Link to="#" className="hover:text-blue-400 transition-colors">• How to add a Tool</Link></li>
-            <li><Link to="#" className="hover:text-blue-400 transition-colors">• Creating a great Playbook</Link></li>
-            <li><Link to="#" className="hover:text-blue-400 transition-colors">• Quality Guidelines</Link></li>
-          </ul>
-        </motion.div>
+          <section>
+            <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-2">
+              <Code className="text-blue-500" size={24} /> What Can You Do Here?
+            </h2>
+            <p className="mb-4">
+              ShareHack is driven by its community. You can both consume and contribute knowledge:
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li><strong>Contribute Tools:</strong> Share command-line utilities, web scanners, and custom scripts. Detail their installation, usage, and common errors to help others learn faster.</li>
+              <li><strong>Contribute Playbooks:</strong> Create step-by-step methodologies (like a Bug Bounty checklist or a Network Assessment guide) outlining exactly what objectives to hit and what commands to run.</li>
+              <li><strong>Learn & Bookmark:</strong> Browse community-created content and bookmark your favorite tools and playbooks to your personal Workspace for quick reference.</li>
+            </ul>
+          </section>
 
-        {/* Policies & Legal */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="bg-gray-900/40 border border-gray-800 rounded-2xl p-6 hover:border-purple-500/50 transition-colors"
-        >
-          <FileText className="text-purple-500 mb-4" size={32} />
-          <h2 className="text-xl font-bold text-white mb-2">Policies & Legal</h2>
-          <p className="text-gray-400 text-sm mb-4">Review our terms of service, privacy practices, and guidelines for using the platform safely.</p>
-          <ul className="space-y-2 text-sm text-gray-300">
-            <li><Link to="/terms" className="hover:text-purple-400 transition-colors">• Terms of Service</Link></li>
-            <li><Link to="/privacy" className="hover:text-purple-400 transition-colors">• Privacy Policy</Link></li>
-            <li><Link to="#" className="hover:text-purple-400 transition-colors">• Code of Conduct</Link></li>
-          </ul>
-        </motion.div>
+          <section>
+            <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-2">
+              <ShieldCheck className="text-purple-500" size={24} /> Platform Features
+            </h2>
+            <ul className="space-y-4">
+              <li className="bg-gray-800/50 p-4 rounded-xl border border-gray-700">
+                <h3 className="font-bold text-white text-lg">Centralized Directory</h3>
+                <p className="text-sm mt-1">Easily search and filter through hundreds of tools and playbooks based on category, difficulty, and community ratings.</p>
+              </li>
+              <li className="bg-gray-800/50 p-4 rounded-xl border border-gray-700">
+                <h3 className="font-bold text-white text-lg">Personal Workspace</h3>
+                <p className="text-sm mt-1">Manage all your saved bookmarks and track the engagement (views, ratings) of the content you have contributed to the platform.</p>
+              </li>
+              <li className="bg-gray-800/50 p-4 rounded-xl border border-gray-700">
+                <h3 className="font-bold text-white text-lg">Detailed Tool Profiles</h3>
+                <p className="text-sm mt-1">Get comprehensive information on tools, including multi-platform installation guides, expected outputs, and troubleshooting steps.</p>
+              </li>
+              <li className="bg-gray-800/50 p-4 rounded-xl border border-gray-700">
+                <h3 className="font-bold text-white text-lg">Interactive Playbooks</h3>
+                <p className="text-sm mt-1">Follow structured step-by-step guides with integrated command snippets that you can copy with a single click.</p>
+              </li>
+            </ul>
+          </section>
 
-        {/* Security */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-          className="bg-gray-900/40 border border-gray-800 rounded-2xl p-6 hover:border-red-500/50 transition-colors"
-        >
-          <ShieldCheck className="text-red-500 mb-4" size={32} />
-          <h2 className="text-xl font-bold text-white mb-2">Security</h2>
-          <p className="text-gray-400 text-sm mb-4">Information regarding our security policies and how to report vulnerabilities.</p>
-          <ul className="space-y-2 text-sm text-gray-300">
-            <li><Link to="/contact" className="hover:text-red-400 transition-colors">• Report a Vulnerability</Link></li>
-            <li><Link to="#" className="hover:text-red-400 transition-colors">• Security Policy</Link></li>
-          </ul>
-        </motion.div>
-
-        {/* Community */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-          className="bg-gray-900/40 border border-gray-800 rounded-2xl p-6 hover:border-yellow-500/50 transition-colors"
-        >
-          <Users className="text-yellow-500 mb-4" size={32} />
-          <h2 className="text-xl font-bold text-white mb-2">Community</h2>
-          <p className="text-gray-400 text-sm mb-4">Connect with other researchers, ask questions, and get help from the ShareHack team.</p>
-          <ul className="space-y-2 text-sm text-gray-300">
-            <li><Link to="/contact" className="hover:text-yellow-400 transition-colors">• Contact Us</Link></li>
-            <li><Link to="/community" className="hover:text-yellow-400 transition-colors">• Community Forums</Link></li>
-          </ul>
-        </motion.div>
-
-      </div>
+        </div>
+      </motion.div>
     </div>
   );
 };

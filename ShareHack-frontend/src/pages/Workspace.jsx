@@ -52,9 +52,28 @@ const Workspace = () => {
     return <div className="text-white text-center mt-20">Loading workspace...</div>;
   }
 
+  const handleRemoveBookmark = async (type, id) => {
+    try {
+      await bookmarksService.removeBookmark(type, id);
+      setBookmarks(prev => ({
+        ...prev,
+        [type]: prev[type].filter((_, idx) => user.bookmarks[type][idx] !== id)
+      }));
+      // Optional: Update user context or show success toast
+    } catch (error) {
+      console.error('Failed to remove bookmark:', error);
+    }
+  };
+
   const allBookmarks = [
-    ...bookmarks.playbooks.map(b => ({ ...b, type: 'playbook' })),
-    ...bookmarks.tools.map(b => ({ ...b, type: 'tool' }))
+    ...(bookmarks.playbooks || []).map((b, idx) => {
+      const originalId = user?.bookmarks?.playbooks?.[idx];
+      return b ? { ...b, type: 'playbooks', _id: b._id || originalId } : { _id: originalId, type: 'playbooks', isDeleted: true };
+    }),
+    ...(bookmarks.tools || []).map((b, idx) => {
+      const originalId = user?.bookmarks?.tools?.[idx];
+      return b ? { ...b, type: 'tools', _id: b._id || originalId } : { _id: originalId, type: 'tools', isDeleted: true };
+    })
   ];
 
   return (
@@ -91,26 +110,45 @@ const Workspace = () => {
             </div>
           ) : (
             <div className="flex flex-wrap gap-3">
-              {allBookmarks.map((bookmark, idx) => (
-                <motion.div
-                  key={`${bookmark.type}-${bookmark._id}`}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: idx * 0.05 }}
-                  onClick={() => navigate(`/${bookmark.type}s/${bookmark.slug}`)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition-all border ${
-                    bookmark.type === 'playbook' 
-                      ? 'bg-purple-500/10 text-purple-300 border-purple-500/30 hover:bg-purple-500/20' 
-                      : 'bg-blue-500/10 text-blue-300 border-blue-500/30 hover:bg-blue-500/20'
-                  }`}
-                  title={bookmark.shortDescription || bookmark.name || bookmark.title}
-                >
-                  <span className="flex items-center gap-2">
-                    {bookmark.type === 'playbook' ? <BookOpen size={14} /> : <Terminal size={14} />}
-                    {bookmark.title || bookmark.name}
-                  </span>
-                </motion.div>
-              ))}
+              {allBookmarks.map((bookmark, idx) => {
+                const isDeleted = bookmark.isDeleted;
+                return (
+                  <motion.div
+                    key={bookmark._id ? `${bookmark.type}-${bookmark._id}` : `deleted-${idx}`}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: idx * 0.05 }}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all border flex items-center gap-3 ${
+                      isDeleted 
+                        ? 'bg-red-500/10 text-red-300 border-red-500/30'
+                        : bookmark.type === 'playbooks' 
+                          ? 'bg-purple-500/10 text-purple-300 border-purple-500/30 hover:bg-purple-500/20' 
+                          : 'bg-blue-500/10 text-blue-300 border-blue-500/30 hover:bg-blue-500/20'
+                    }`}
+                    title={bookmark.shortDescription || bookmark.name || bookmark.title || 'Not available'}
+                  >
+                    <div 
+                      className={isDeleted ? 'cursor-not-allowed opacity-50' : 'cursor-pointer flex items-center gap-2'} 
+                      onClick={() => !isDeleted && navigate(`/${bookmark.type}/${bookmark.slug}`)}
+                    >
+                      {bookmark.type === 'playbooks' ? <BookOpen size={14} /> : <Terminal size={14} />}
+                      {isDeleted ? 'Not Available' : (bookmark.title || bookmark.name)}
+                    </div>
+                    
+                    {/* Delete Button */}
+                    <button 
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleRemoveBookmark(bookmark.type, bookmark._id);
+                      }}
+                      className="opacity-50 hover:opacity-100 hover:text-red-400 transition-opacity ml-1"
+                      title="Remove Bookmark"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                  </motion.div>
+                );
+              })}
             </div>
           )}
         </div>

@@ -34,7 +34,7 @@ const TermsOfService = () => {
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-2">
-               What Is Allowed
+               Legal Aspects
             </h2>
             <p className="mb-4">We encourage a collaborative, educational environment. The following activities are explicitly allowed:</p>
             <ul className="space-y-3">
@@ -59,7 +59,7 @@ const TermsOfService = () => {
 
           <section>
             <h2 className="text-2xl font-semibold text-white mb-4 flex items-center gap-2">
-               What Is Not Allowed
+               Prohibited Acts
             </h2>
             <p className="mb-4">To maintain a safe and legal environment, the following activities are strictly prohibited:</p>
             <ul className="space-y-3">
@@ -107,6 +107,15 @@ const TermsOfService = () => {
               ShareHack provides this platform "as is" and disclaims any liability for damages resulting from the use or misuse of the information, tools, or playbooks found on the site. You assume all risks associated with your use of the platform.
             </p>
           </section>
+
+          <section>
+            <h2 className='text-2xl font-semibold text-white mb-4'>Changes to These Terms</h2>
+            <p>
+              We may update this Terms of Service from time to time. We will notify you of any significant changes by posting the new policy on this page and updating the Last updated 07-08-2026.
+            </p>
+          </section>
+
+          <h3 className='text-red-800 my-12 border-t border-red-500/20 pt-8'>ShareHack is intended to educate cybersecurity professionals and students. The platform does not encourage, endorse, or authorize unauthorized access to computer systems or networks.</h3>
         </div>
       </motion.div>
     </div>
