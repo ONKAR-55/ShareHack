@@ -170,3 +170,15 @@ export const changePasswordService = async (userId, { currentPassword, newPasswo
 
   return { message: 'Password updated successfully' };
 };
+
+export const deleteAccountService = async (userId) => {
+  const user = await User.findByIdAndDelete(userId);
+  if (!user) {
+    // Create a clean error object to pass back up to the controller
+    const error = new Error('User not found');
+    error.statusCode = 404;
+    throw error;
+  }
+  return { message: 'User deleted successfully' };
+};
+

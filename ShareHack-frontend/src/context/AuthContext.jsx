@@ -74,6 +74,19 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const changePassword = async (passwordData) => {
+    try {
+      const data = await authService.changePassword(passwordData);
+      setUser(data.user);
+      return { success: true };
+    } catch (error) {
+      return { 
+        success: false, 
+        message: error.response?.data?.message || 'Password change failed. Please try again.' 
+      };
+    }
+  };
+
   const updateProfile = async (profileData) => {
      try {
        const data = await authService.updateProfile(profileData);
@@ -87,14 +100,29 @@ export const AuthProvider = ({ children }) => {
      }
   };
 
+  const deleteAccount = async () => {
+    try {
+      await authService.deleteAccount();
+      logout();
+      return { success: true };
+    } catch (error) {
+      return {
+        success: false,
+        message: error.response?.data?.message || 'Failed to delete account'
+      };
+    }
+  };
+
   const value = {
     user,
     setUser,
     login,
     register,
     logout,
+    changePassword,
     updateProfile,
     refreshUser,
+    deleteAccount,
     loading
   };
 

@@ -5,6 +5,7 @@ import {
   getMe,
   updateProfile,
   changePassword,
+  deleteAccount
 } from '../controllers/auth.controller.js';
 import { protect } from '../middleware/auth.middleware.js';
 
@@ -18,5 +19,6 @@ router.post('/login', login);
 router.get('/me', protect, getMe);
 router.patch('/profile', protect, updateProfile);
 router.patch('/change-password', protect, changePassword);
+router.delete('/delete-account', protect, deleteAccount);
 
 export default router;

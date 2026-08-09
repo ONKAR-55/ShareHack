@@ -1,35 +1,18 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Mail, Lock, User as UserIcon, CheckCircle2, ShieldCheck, AlertCircle } from 'lucide-react';
+import { Mail, Lock, User as UserIcon, AlertCircle, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 
 const Register = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [codeSent, setCodeSent] = useState(false);
-  const [verified, setVerified] = useState(false);
-  
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
   const { register } = useAuth(); 
-
-  const handleSendCode = () => {
-    if (email) {
-      setCodeSent(true);
-      // Backend doesn't support email verification yet, bypassing for now
-    }
-  };
-
-  const handleVerifyCode = () => {
-    if (code.length >= 4) {
-      setVerified(true);
-    }
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -45,11 +28,6 @@ const Register = () => {
     const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     if (!emailRegex.test(email)) {
       setError("Please enter a valid email address (e.g., yourname@gmail.com). Special characters like ', ||, , are not allowed.");
-      return;
-    }
-
-    if (!verified) {
-      setError("Please verify your email first (mock: enter any 4 digits).");
       return;
     }
 
@@ -111,57 +89,14 @@ const Register = () => {
                 <input 
                   type="email" 
                   required
-                  disabled={verified}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className={`w-full bg-gray-950 border ${verified ? 'border-green-500/50 text-gray-400' : 'border-gray-800 text-white'} rounded-lg pl-10 pr-4 py-2.5 focus:outline-none focus:border-green-500 transition-colors`}
-                  placeholder="you@example.com"
+                  className="w-full bg-gray-950 border border-gray-800 text-white rounded-lg pl-10 pr-4 py-2.5 focus:outline-none focus:border-green-500 transition-colors"
+                  placeholder="[EMAIL_ADDRESS]"
                 />
               </div>
-              {!verified && (
-                <button 
-                  type="button"
-                  onClick={handleSendCode}
-                  disabled={!email || codeSent}
-                  className={`px-4 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
-                    codeSent ? 'bg-gray-800 text-gray-500 cursor-not-allowed' : 'bg-gray-800 hover:bg-gray-700 text-white'
-                  }`}
-                >
-                  {codeSent ? 'Code Sent' : 'Send Code'}
-                </button>
-              )}
             </div>
           </div>
-
-          {codeSent && !verified && (
-            <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}>
-              <label className="block text-gray-400 text-sm font-medium mb-1.5">Verification Code</label>
-              <div className="flex gap-2">
-                <input 
-                  type="text" 
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  className="flex-1 bg-gray-950 border border-gray-800 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-green-500 transition-colors"
-                  placeholder="Enter code (e.g. 1234)"
-                />
-                {code.length > 0 && (
-                  <button 
-                    type="button"
-                    onClick={handleVerifyCode}
-                    className="px-4 bg-green-600 hover:bg-green-500 text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap"
-                  >
-                    Verify
-                  </button>
-                )}
-              </div>
-            </motion.div>
-          )}
-
-          {verified && (
-            <div className="flex items-center gap-2 text-green-500 text-sm font-medium py-1">
-              <CheckCircle2 size={16} /> Email verified successfully
-            </div>
-          )}
 
           <div>
             <label className="block text-gray-400 text-sm font-medium mb-1.5">Password</label>

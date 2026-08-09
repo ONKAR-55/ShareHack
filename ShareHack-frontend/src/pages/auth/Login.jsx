@@ -34,6 +34,11 @@ const Login = () => {
     }
   };
 
+  const handleresetpassword = async() => {
+    alert("Contact admin for password reset");
+    navigate("/contact")
+  }
+
   return (
     <div className="min-h-screen bg-black flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-gray-900/80 border border-gray-800 rounded-2xl p-8 backdrop-blur-sm shadow-xl">
@@ -70,9 +75,11 @@ const Login = () => {
           <div>
             <div className="flex justify-between items-center mb-1.5">
               <label className="block text-gray-400 text-sm font-medium">Password</label>
-              <Link to="#" className="text-green-500 hover:text-green-400 text-xs font-medium transition-colors">
+              <button 
+              onClick={handleresetpassword} 
+              className="text-green-500 hover:text-green-400 text-xs font-medium transition-colors">
                 Forgot password?
-              </Link>
+              </button>
             </div>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-500">

@@ -32,6 +32,7 @@ import AdminSettings from '../pages/admin/Settings';
 // Auth & Errors
 import Login from '../pages/auth/Login';
 import Register from '../pages/auth/Register';
+import ChangePassword from '../pages/auth/ChangePassword';
 import NotFound from '../pages/errors/NotFound';
 import Unauthorized from '../pages/errors/Unauthorized';
 import Maintenance from '../pages/errors/Maintenance';
@@ -98,6 +99,7 @@ const AppRoutes = () => {
         {/* Standalone Routes (No MainLayout) */}
         <Route path="/auth/login" element={<Login />} />
         <Route path="/auth/register" element={<Register />} />
+        <Route path="/auth/change-password" element={<ChangePassword />} />
         <Route path="/unauthorized" element={<Unauthorized />} />
         <Route path="/maintenance" element={<Maintenance />} />
         <Route path="*" element={<NotFound />} />

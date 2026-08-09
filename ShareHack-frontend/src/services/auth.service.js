@@ -16,8 +16,18 @@ export const authService = {
     return response.data;
   },
 
+  changePassword: async(passwordData) => {
+    const response = await api.patch('/auth/change-password', passwordData);
+    return response.data;
+  },
+
   updateProfile: async (profileData) => {
     const response = await api.patch('/auth/profile', profileData);
     return response.data;
   },
+
+  deleteAccount: async() => {
+    const response = await api.delete('/auth/delete-account');
+    return response.data;
+  }
 };
