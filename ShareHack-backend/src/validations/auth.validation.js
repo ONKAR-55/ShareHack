@@ -33,7 +33,6 @@ export const updateProfileSchema = z.object({
     .trim()
     .optional(),
   email: z.string().email('Invalid email address').toLowerCase().trim().optional(),
-  avatar: z.string().optional(),
   bio: z.string().max(500, 'Bio cannot exceed 500 characters').optional(),
 });
 

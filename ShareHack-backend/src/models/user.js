@@ -24,10 +24,6 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Password is required'],
     },
-    avatar: {
-      type: String,
-      default: 'default-avatar.png',
-    },
     bio: {
       type: String,
       default: '',
@@ -50,10 +46,6 @@ const userSchema = new mongoose.Schema(
           ref: 'Playbook',
         },
       ],
-    },
-    isVerified: {
-      type: Boolean,
-      default: false,
     },
     isActive: {
       type: Boolean,

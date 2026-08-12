@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { CATEGORIES } from '../utils/constant';
 
 // Sub-schema for statistics / lightweight analytics
 const playbookStatisticsSchema = new mongoose.Schema(
@@ -47,27 +48,11 @@ const playbookSchema = new mongoose.Schema(
       required: [true, 'Short description is required'],
       trim: true,
     },
-    description: {
-      type: String,
-      default: '',
-      trim: true, // Supports Markdown
-    },
     category: {
       type: String,
       required: [true, 'Category is required'],
       enum: {
-        values: [
-          'Web Application',
-          'API Testing',
-          'Bug Bounty',
-          'Network Pentesting',
-          'Active Directory',
-          'Mobile Security',
-          'Cloud Security',
-          'OSINT',
-          'Wireless Security',
-          'Custom',
-        ],
+        values: CATEGORIES,
         message: '{VALUE} is not a valid category',
       },
     },

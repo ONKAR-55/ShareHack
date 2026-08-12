@@ -162,7 +162,7 @@ const CreatePlaybook = () => {
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-gray-400 mb-1">Short Description</label>
-                            <textarea value={shortDescription} onChange={(e) => setShortDescription(e.target.value)} className="w-full bg-gray-950 border border-gray-700 focus:border-purple-500 rounded-lg py-2 px-4 text-white outline-none h-24 resize-none" placeholder="Brief summary of what this playbook achieves..."></textarea>
+                            <textarea value={shortDescription} onChange={(e) => setShortDescription(e.target.value)} className="w-full bg-gray-950 border border-gray-700 focus:border-purple-500 rounded-lg py-2 px-4 text-white outline-none h-24 resize-none" placeholder="Summary of what this playbook achieves..."></textarea>
                         </div>
                         <div>
                             <div>

@@ -79,7 +79,6 @@ const toolSchema = new mongoose.Schema(
 
     // Official Information
     officialWebsite: { type: String, default: '' },
-    githubRepository: { type: String, default: '' },
 
     // Installation
     installation: {
