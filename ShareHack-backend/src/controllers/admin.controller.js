@@ -66,7 +66,7 @@ export const updateContentStatus = async (req, res, next) => {
     const { type, id } = req.params;
     const { status } = req.body; // 'Approved', 'Rejected', etc.
 
-    if (!['Approved', 'Rejected', 'Published'].includes(status)) {
+    if (!['Approved', 'Rejected'].includes(status)) {
       return res.status(400).json({ message: 'Invalid status' });
     }
 

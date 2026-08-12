@@ -13,7 +13,18 @@ export const getBookmarks = async (req, res, next) => {
       return res.status(404).json({ message: 'User not found' });
     }
 
-    res.status(200).json(user.bookmarks);
+    const validTools = (user.bookmarks?.tools || []).filter(Boolean);
+    const validPlaybooks = (user.bookmarks?.playbooks || []).filter(Boolean);
+    
+    res.status(200).json({
+      tools: validTools,
+      playbooks: validPlaybooks,
+      counts: {
+        tools: validTools.length,
+        playbooks: validPlaybooks.length,
+        total: validTools.length + validPlaybooks.length
+      }
+    });
   } catch (error) {
     next(error);
   }

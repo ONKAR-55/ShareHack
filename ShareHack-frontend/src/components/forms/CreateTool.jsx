@@ -20,15 +20,21 @@ const CreateTool = () => {
     const [category, setCategory] = useState(categories[0]);
     const [url, setUrl] = useState('');
     const [linuxInstructions, setLinuxInstructions] = useState('');
+    const [linuxVerificationCommand, setLinuxVerificationCommand] = useState('');
     const [windowsInstructions, setWindowsInstructions] = useState('');
+    const [windowsVerificationCommand, setWindowsVerificationCommand] = useState('');
     const [macInstructions, setMacInstructions] = useState('');
+    const [macVerificationCommand, setMacVerificationCommand] = useState('');
     const [prerequisites, setPrerequisites] = useState('');
 
     // Commands state (at least one is required by backend)
-    const [commands, setCommands] = useState([{ id: 1, title: '', command: '' }]);
+    const [commands, setCommands] = useState([{ id: 1, title: '', command: '', output: '' }]);
+
+    // Common errors state
+    const [commonErrors, setCommonErrors] = useState([{ id: 1, error: '', solution: '' }]);
 
     const addCommand = () => {
-        setCommands([...commands, { id: commands.length + 1, title: '', command: '' }]);
+        setCommands([...commands, { id: commands.length + 1, title: '', command: '', output: '' }]);
     };
 
     const removeCommand = (id) => {
@@ -40,6 +46,22 @@ const CreateTool = () => {
     const handleCommandChange = (id, field, value) => {
         setCommands(commands.map(cmd =>
             cmd.id === id ? { ...cmd, [field]: value } : cmd
+        ));
+    };
+
+    const addError = () => {
+        setCommonErrors([...commonErrors, { id: commonErrors.length + 1, error: '', solution: '' }]);
+    };
+
+    const removeError = (id) => {
+        if (commonErrors.length > 1) {
+            setCommonErrors(commonErrors.filter(e => e.id !== id).map((e, idx) => ({ ...e, id: idx + 1 })));
+        }
+    };
+
+    const handleCommonErrorChange = (id, field, value) => {
+        setCommonErrors(commonErrors.map(err =>
+            err.id === id ? { ...err, [field]: value } : err
         ));
     };
 
@@ -57,20 +79,29 @@ const CreateTool = () => {
                 installation: {
                     linux: {
                         title: 'Linux Installation',
-                        steps: linuxInstructions ? [linuxInstructions] : []
+                        steps: linuxInstructions ? [linuxInstructions] : [],
+                        verificationCommand: linuxVerificationCommand || ""
                     },
                     windows: {
                         title: 'Windows Installation',
-                        steps: windowsInstructions ? [windowsInstructions] : []
+                        steps: windowsInstructions ? [windowsInstructions] : [],
+                        verificationCommand: windowsVerificationCommand || ""
                     },
                     macOS: {
                         title: 'macOS Installation',
-                        steps: macInstructions ? [macInstructions] : []
+                        steps: macInstructions ? [macInstructions] : [],
+                        verificationCommand: macVerificationCommand || ""
                     }
                 },
                 commands: commands.map(c => ({
                     title: c.title || 'Basic Usage',
-                    command: [c.command]
+                    command: c.command,
+                    expectedOutput: c.output || 'No output available'
+                })),
+                commonErrors: commonErrors.map(e => ({
+                    error: e.error || 'No error provided',
+                    cause: e.cause || 'No cause available',
+                    solution: e.solution || 'No solution available'
                 }))
             };
 
@@ -180,19 +211,25 @@ const CreateTool = () => {
                             >
                                 <div className="space-y-4 pt-4 border-t border-gray-800">
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-400 mb-1">Linux Instructions</label>
+                                        <label className="block text-sm font-medium text-gray-200 mb-1">Linux Instructions</label>
                                         <input value={linuxInstructions} onChange={e => setLinuxInstructions(e.target.value)} type="text" className="w-full bg-gray-950 border border-gray-700 focus:border-red-500 rounded-lg py-2 px-4 font-mono text-sm text-green-400 outline-none" placeholder="git clone ..." />
+                                        <label htmlFor="linuxVerificationCommand" className="block text-sm font-medium text-gray-400 mb-1">Verification</label>
+                                        <input value={linuxVerificationCommand} onChange={e => setLinuxVerificationCommand(e.target.value)} type="text" className="w-full bg-gray-950 border border-gray-700 focus:border-red-500 rounded-lg py-2 px-4 font-mono text-sm text-white outline-none" placeholder="--version" />
                                     </div>
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-400 mb-1">Windows Instructions</label>
+                                        <label className="block text-sm font-medium text-gray-200 mb-1">Windows Instructions</label>
                                         <input value={windowsInstructions} onChange={e => setWindowsInstructions(e.target.value)} type="text" className="w-full bg-gray-950 border border-gray-700 focus:border-red-500 rounded-lg py-2 px-4 font-mono text-sm text-green-400 outline-none" placeholder="npm install -g ..." />
+                                        <label htmlFor="windowsVerificationCommand" className="block text-sm font-medium text-gray-400 mb-1">Verification</label>
+                                        <input value={windowsVerificationCommand} onChange={e => setWindowsVerificationCommand(e.target.value)} type="text" className="w-full bg-gray-950 border border-gray-700 focus:border-red-500 rounded-lg py-2 px-4 font-mono text-sm text-white outline-none" placeholder="Checking in program files" />
                                     </div>
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-400 mb-1">macOS Instructions</label>
+                                        <label className="block text-sm font-medium text-gray-200 mb-1">macOS Instructions</label>
                                         <input value={macInstructions} onChange={e => setMacInstructions(e.target.value)} type="text" className="w-full bg-gray-950 border border-gray-700 focus:border-red-500 rounded-lg py-2 px-4 font-mono text-sm text-green-400 outline-none" placeholder="brew install ..." />
+                                        <label htmlFor="macVerificationCommand" className="block text-sm font-medium text-gray-400 mb-1">Verification</label>
+                                        <input value={macVerificationCommand} onChange={e => setMacVerificationCommand(e.target.value)} type="text" className="w-full bg-gray-950 border border-gray-700 focus:border-red-500 rounded-lg py-2 px-4 font-mono text-sm text-white outline-none" placeholder="--version" />
                                     </div>
                                     <div className="pt-2">
-                                        <label className="block text-sm font-medium text-gray-400 mb-1">Prerequisites (comma separated)</label>
+                                        <label className="block text-sm font-medium text-gray-200 mb-1">Prerequisites (comma separated)</label>
                                         <input value={prerequisites} onChange={e => setPrerequisites(e.target.value)} type="text" className="w-full bg-gray-950 border border-gray-700 focus:border-red-500 rounded-lg py-2 px-4 text-white outline-none" placeholder="e.g. Python 3, pip" />
                                     </div>
                                 </div>
@@ -220,12 +257,51 @@ const CreateTool = () => {
                                 )}
                                 <div className="flex-1 space-y-3">
                                     <div>
-                                        <label className="block text-xs font-medium text-gray-500 mb-1">Command Title</label>
+                                        <label className="block text-xs font-medium text-gray-300 mb-1">Command Title</label>
                                         <input value={cmd.title} onChange={e => handleCommandChange(cmd.id, 'title', e.target.value)} type="text" className="w-full bg-gray-900 border border-gray-800 focus:border-red-500 rounded py-1.5 px-3 text-sm text-gray-300 outline-none" placeholder="e.g. Basic Scan" />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-medium text-gray-500 mb-1">Execution Command</label>
+                                        <label className="block text-xs font-medium text-gray-300 mb-1">Execution Command</label>
                                         <input value={cmd.command} onChange={e => handleCommandChange(cmd.id, 'command', e.target.value)} type="text" className="w-full bg-gray-900 border border-gray-800 focus:border-red-500 rounded py-1.5 px-3 font-mono text-sm text-green-400 outline-none" placeholder="e.g. nmap -sV target.com" />
+                                    </div>
+                                    <div>
+                                        <label className="block text-xs font-medium text-gray-300 mb-1">Expected Output</label>
+                                        <input value={cmd.output} onChange={e => handleCommandChange(cmd.id, 'output', e.target.value)} type="text" className="w-full bg-gray-900 border border-gray-800 focus:border-red-500 rounded py-1.5 px-3 font-mono text-sm text-gray-300 outline-none" placeholder="e.g. Open ports" />
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Common errors */}
+                <div className="bg-gray-900/50 border border-gray-800 p-6 rounded-xl">
+                    <div className="flex justify-between items-center mb-6">
+                        <h2 className="text-xl font-bold text-white">Common Errors <span className='text-gray-500'>{commonErrors.length > 1 ? commonErrors.length : ""}</span></h2>
+                        <button onClick={addError} className="text-red-400 hover:text-red-300 text-sm font-medium flex items-center gap-1">
+                            <Plus size={16} /> Add Common Errors & Solutions
+                        </button>
+                    </div>
+                    <div className="space-y-4">
+                        {commonErrors.map(err => (
+                            <div key={err.id} className="bg-gray-950 border border-gray-800 p-4 rounded-lg relative group">
+                                {commonErrors.length > 1 && (
+                                    <button onClick={() => removeError(err.id)} className="absolute top-3 right-3 text-gray-600 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <Trash2 size={16} />
+                                    </button>
+                                )}
+                                <div className="grid grid-cols-1 gap-4">
+                                    <div>
+                                        <label className="block text-xs font-medium text-gray-300 mb-1">Error</label>
+                                        <input value={err.error} onChange={e => handleCommonErrorChange(err.id, 'error', e.target.value)} type="text" className="w-full bg-gray-900 border border-gray-800 focus:border-red-500 rounded py-1.5 px-3 text-sm text-gray-300 outline-none" placeholder="e.g. Permission denied" />
+                                    </div>
+                                    <div>
+                                        <label className="block text-xs font-medium text-gray-300 mb-1">Cause</label>
+                                        <input value={err.cause} onChange={e => handleCommonErrorChange(err.id, 'cause', e.target.value)} type="text" className="w-full bg-gray-900 border border-gray-800 focus:border-red-500 rounded py-1.5 px-3 text-sm text-gray-300 outline-none" placeholder="e.g. Lack of privileges" />
+                                    </div>
+                                    <div>
+                                        <label className="block text-xs font-medium text-gray-300 mb-1">Solution</label>
+                                        <input value={err.solution} onChange={e => handleCommonErrorChange(err.id, 'solution', e.target.value)} type="text" className="w-full bg-gray-900 border border-gray-800 focus:border-red-500 rounded py-1.5 px-3 text-sm text-gray-300 outline-none" placeholder="e.g. Use sudo" />
                                     </div>
                                 </div>
                             </div>

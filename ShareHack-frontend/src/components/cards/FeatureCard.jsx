@@ -21,16 +21,10 @@ const FeatureCard = ({ tool }) => {
           <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-gray-800 text-gray-300 border border-gray-700">
             {tool.category}
           </span>
-          <span className={`px-2.5 py-1 rounded-full text-[10px] font-semibold ${tool.difficulty === 'Beginner' ? 'bg-green-500/10 text-green-400 border border-green-500/20' :
-              tool.difficulty === 'Intermediate' ? 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20' :
-                'bg-red-500/10 text-red-400 border border-red-500/20'
-            }`}>
-            {tool.difficulty || 'All Levels'}
-          </span>
         </div>
         <div className="flex gap-2 shrink-0 ml-2">
-          <button 
-            onClick={async (e) => { 
+          <button
+            onClick={async (e) => {
               e.stopPropagation();
               if (user) {
                 try {
@@ -61,17 +55,16 @@ const FeatureCard = ({ tool }) => {
               } else {
                 navigate('/auth/login');
               }
-            }} 
-            className={`p-1.5 rounded-md transition-colors ${
-              user?.bookmarks?.tools?.includes(tool._id)
+            }}
+            className={`p-1.5 rounded-md transition-colors ${user?.bookmarks?.tools?.includes(tool._id)
                 ? 'bg-red-500/20 text-red-400'
                 : 'bg-gray-800/80 text-gray-400 hover:text-red-400 hover:bg-gray-700'
-            }`}
+              }`}
             title="Save Tool"
           >
-            <Bookmark 
-              size={16} 
-              fill={user?.bookmarks?.tools?.includes(tool._id) ? "currentColor" : "none"} 
+            <Bookmark
+              size={16}
+              fill={user?.bookmarks?.tools?.includes(tool._id) ? "currentColor" : "none"}
             />
           </button>
           <div className="p-1.5 bg-red-500/10 text-red-400 rounded-md group-hover:bg-red-500/20 transition-colors">

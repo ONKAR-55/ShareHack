@@ -18,13 +18,6 @@ const FeaturePlaybook = ({ playbook }) => {
     >
       <div className="flex justify-between items-start mb-4">
         <div className="flex gap-2 flex-wrap items-center">
-          <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
-            playbook.difficulty === 'Beginner' ? 'bg-green-500/10 text-green-400 border border-green-500/20' : 
-            playbook.difficulty === 'Intermediate' ? 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20' :
-            'bg-red-500/10 text-red-400 border border-red-500/20'
-          }`}>
-            {playbook.difficulty || 'All Levels'}
-          </span>
           <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${
             playbook.isOfficial 
               ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20'

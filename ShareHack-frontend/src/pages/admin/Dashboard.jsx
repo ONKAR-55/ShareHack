@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { adminService } from '../../services/admin.service';
 
 const Dashboard = () => {
-  const [stats, setStats] = useState({ users: 0, playbooks: 0, tools: 0, strategies: 0, pendingContent: 0 });
+  const [stats, setStats] = useState({ users: 0, playbooks: 0, tools: 0, pendingContent: 0 });
   const [pendingTools, setPendingTools] = useState([]);
   const [pendingPlaybooks, setPendingPlaybooks] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -14,13 +14,12 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const statsData = await adminService.getStats();
+        const statsData = await adminService.getDashboardStats();
         setStats({
           users: statsData.users,
           playbooks: statsData.playbooks.total,
           tools: statsData.tools.total,
-          strategies: statsData.strategies.total,
-          pendingContent: statsData.tools.pending + statsData.strategies.pending
+          pendingContent: statsData.tools.pending
         });
 
         const contentData = await adminService.getPendingContent();

@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Terminal, CheckCircle2, AlertTriangle, List, Shield, Layout, Settings, BookOpen, Star, Copy, Check, ChevronDown, ChevronUp } from 'lucide-react';
+import { ArrowLeft, Terminal, CheckCircle2, AlertTriangle, List, Trash, Settings, Copy, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toolsService } from '../../services/tools.service';
+import { useAuth } from '../../context/AuthContext';
 
 const ToolPage = () => {
   const { id } = useParams();
@@ -12,6 +13,8 @@ const ToolPage = () => {
   const [loading, setLoading] = useState(true);
   const [copiedCmdId, setCopiedCmdId] = useState(null);
   const [isInstallExpanded, setIsInstallExpanded] = useState(false);
+
+  const { user } = useAuth();
 
   const copyToClipboard = (text, id) => {
     navigator.clipboard.writeText(text);
@@ -41,6 +44,26 @@ const ToolPage = () => {
     };
     fetchTool();
   }, [id]);
+
+  const isOwner = user?._id && tool?.createdBy._id && (
+    typeof tool?.createdBy === 'object' ? 
+      tool.createdBy._id?.toString() === user._id?.toString() : 
+      tool.createdBy?.toString() === user._id?.toString()
+  );
+  const isAdmin = user && user.role === 'admin';
+  const canDelete = isOwner || isAdmin;
+
+  const handleDelete = async () => {
+    const confirmed = window.confirm('Are you sure you want to delete this tool? This action cannot be undone.')
+    if (!confirmed) return;
+    try {
+      await toolsService.deleteTool(tool._id);
+      sessionStorage.removeItem(`sharehack_tool_${tool._id}`);
+      navigate('/workspace');
+    } catch (error) {
+    console.error("Failed to delete tool", error);
+  }
+  };
 
   if (loading) return <div className="w-full max-w-6xl mx-auto px-4 py-8 text-white text-center">Loading tool...</div>;
   if (!tool) return <div className="w-full max-w-6xl mx-auto px-4 py-8 text-white text-center">Tool not found.</div>;
@@ -168,8 +191,8 @@ const ToolPage = () => {
                     </button>
                   </div>
                   <div className="p-4 text-gray-400 text-sm">
-                    <span className="text-gray-300 font-medium block mb-1">Description:</span>
-                    {cmd.description}
+                    <span className="text-gray-300 font-medium block mb-1">Expected Output:</span>
+                    {cmd.expectedOutputs}
                   </div>
                 </div>
               ))}
@@ -196,12 +219,10 @@ const ToolPage = () => {
               ))}
             </div>
           </motion.section>
-
         </div>
 
         {/* Sidebar Column */}
         <div className="space-y-6">
-          
           {/* Prerequisites */}
           <motion.section 
             initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }}
@@ -219,22 +240,14 @@ const ToolPage = () => {
             </ul>
           </motion.section>
 
-          {/* Expected Outputs */}
-          <motion.section 
-            initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}
-            className="bg-gray-900/50 border border-gray-800 rounded-xl p-6"
-          >
-            <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
-              <Layout className="text-red-500" size={20} /> Expected Outputs
-            </h2>
-            <ul className="space-y-3">
-              {tool.expectedOutputs?.map((out, idx) => (
-                <li key={idx} className="flex items-center gap-3 text-gray-400 text-sm">
-                  <CheckCircle2 size={16} className="text-green-500 shrink-0" /> {out}
-                </li>
-              ))}
-            </ul>
-          </motion.section>
+           <div>
+            {canDelete && (
+              <button onClick={handleDelete} className="mt-6 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 w-full py-2.5 rounded-lg font-bold transition-all border border-red-500/20 flex items-center justify-center gap-2">
+                <Trash size={16} />
+                Delete Tool
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>

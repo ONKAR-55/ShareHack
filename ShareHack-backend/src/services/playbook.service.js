@@ -1,4 +1,5 @@
 import Playbook from '../models/playbook.js';
+import User from '../models/user.js';
 
 export const getAllPlaybooks = async (query = {}) => {
   return await Playbook.find(query)
@@ -105,5 +106,9 @@ export const deletePlaybook = async (id, user) => {
   }
 
   await Playbook.findByIdAndDelete(id);
+  await User.updateMany(
+    { 'bookmarks.playbooks': id },
+    { $pull: { 'bookmarks.playbooks': id } }
+  );
   return { message: 'Playbook removed' };
 };

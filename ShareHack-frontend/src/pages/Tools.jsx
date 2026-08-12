@@ -26,9 +26,10 @@ const Tools = () => {
   }, []);
 
   const filteredTools = tools.filter(tool => {
+    const isApproved = tool.status === "Approved";
     const matchesSearch = tool.name.toLowerCase().includes(searchQuery.toLowerCase()) || tool.shortDescription.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = activeCategory === "All" || tool.category === activeCategory;
-    return matchesSearch && matchesCategory;
+    return isApproved && matchesSearch && matchesCategory;
   });
 
   if (loading) return <div className="text-white text-center mt-20">Loading tools...</div>;
@@ -71,7 +72,7 @@ const Tools = () => {
         titlePrefix="Have a"
         titleSuffix="to share?"
         description="Create your own tool to document your workflow, share it with the community."
-        linkTo="/strategies/create-tool"
+        linkTo="/workspace/create-tool"
         buttonText="Add Your Tool"
         iconName="Shield"
       />

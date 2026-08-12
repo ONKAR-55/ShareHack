@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { CATEGORIES } from '../utils/constant.js';
 
 // Sub-schema for platform-specific installation instructions
 const platformSchema = new mongoose.Schema(
@@ -23,9 +24,7 @@ const installationSchema = new mongoose.Schema(
 // Sub-schema for tool commands
 const commandSchema = new mongoose.Schema({
   title: { type: String, required: [true, 'Command title is required'] },
-  command: [{ type: String, required: [true, 'Command execution string is required'] }],
-  description: { type: String, default: '' },
-  example: { type: String, default: '' },
+  command: { type: String, required: [true, 'Command execution string is required'] },
   expectedOutput: { type: String, default: '' },
 });
 
@@ -72,7 +71,7 @@ const toolSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Category is required'],
       enum: {
-        values: ['Information Gathering', 'Enumeration', 'Web Testing'],
+        values: CATEGORIES,
         message: '{VALUE} is not a valid category',
       },
     },
@@ -81,7 +80,6 @@ const toolSchema = new mongoose.Schema(
     // Official Information
     officialWebsite: { type: String, default: '' },
     githubRepository: { type: String, default: '' },
-    documentation: { type: String, default: '' },
 
     // Installation
     installation: {
@@ -104,7 +102,6 @@ const toolSchema = new mongoose.Schema(
     // Common Use Cases & Workflow
     commonUseCases: [{ type: String, trim: true }],
     workflowPosition: [{ type: String, trim: true }],
-    expectedOutputs: [{ type: String, trim: true }],
 
     // Common Errors
     commonErrors: [errorSchema],

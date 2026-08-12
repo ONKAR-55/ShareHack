@@ -70,7 +70,7 @@ const Playbooks = () => {
         titlePrefix="Have a"
         titleSuffix="to share?"
         description="Create your own playbook to document your workflow, share it with the community."
-        linkTo="/strategies/create-playbook"
+        linkTo="/workspace/create-playbook"
         buttonText="Build Your Playbook"
         iconName="PlusCircle"
       />

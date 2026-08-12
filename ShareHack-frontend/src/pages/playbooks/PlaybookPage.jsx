@@ -1,8 +1,9 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Clock, ShieldAlert, Terminal, CheckCircle, User, Star } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Clock, ShieldAlert, Terminal, CheckCircle, User, Trash } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { playbooksService } from '../../services/playbooks.service';
+import { useAuth } from '../../context/AuthContext';
 
 const PlaybookPage = () => {
   const { id } = useParams();
@@ -10,6 +11,8 @@ const PlaybookPage = () => {
   
   const [playbook, setPlaybook] = useState(null);
   const [loading, setLoading] = useState(true);
+
+  const { user } = useAuth();
 
   useEffect(() => {
     const fetchPlaybook = async () => {
@@ -50,6 +53,27 @@ const PlaybookPage = () => {
       prev.includes(stepId) ? prev.filter(id => id !== stepId) : [...prev, stepId]
     );
   };
+
+  const isOwner = user?._id && playbook?.createdBy._id &&  (
+    typeof playbook.createdBy === 'object' ? 
+      playbook.createdBy._id?.toString() === user._id?.toString() : 
+      playbook.createdBy?.toString() === user._id?.toString()
+  );
+
+  const isAdmin = user?.role === 'admin';
+  const canDelete = isOwner || isAdmin;
+
+  const handleDelete = async () => {
+    if (!canDelete) return;
+    if (!confirm('Are you sure you want to delete this playbook?')) return;
+    try {
+      await playbooksService.deletePlaybook(playbook._id);
+      sessionStorage.removeItem(`sharehack_playbook_${playbook._id}`);
+      navigate('/playbooks');
+    } catch (error) {
+      console.error("Failed to delete playbook", error);
+    }
+  }
 
   const progressPercentage = playbook?.steps?.length ? (completedSteps.length / playbook.steps.length) * 100 : 0;
 
@@ -143,6 +167,14 @@ const PlaybookPage = () => {
                   </div>
                 );
               })}
+            </div>
+            <div>
+              {canDelete && (
+                <button onClick={handleDelete} className="mt-6 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 w-full py-2.5 rounded-lg font-bold transition-all border border-red-500/20 flex items-center justify-center gap-2">
+                  <Trash size={16} />
+                  Delete Playbook
+                </button>
+              )}
             </div>
           </div>
         </div>

@@ -73,7 +73,7 @@ const ManageTools = () => {
               className="bg-gray-950 border border-gray-800 rounded-lg px-4 py-2 text-sm text-white focus:outline-none focus:border-gray-600 w-64"
             />
           </div>
-          <button onClick={() => navigate('/create-tool')} className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap">
+          <button onClick={() => navigate('/workspace/create-tool')} className="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap">
             + Create Tool
           </button>
         </div>

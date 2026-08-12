@@ -78,7 +78,6 @@ This document lists all the available backend routes along with the necessary in
     "shortDescription": "Free and open-source network scanner.",
     "description": "Nmap is a free and open-source utility for network discovery and security auditing. It uses raw IP packets to determine what hosts are available on the network.",
     "category": "Information Gathering",
-    "difficulty": "Intermediate",
     "officialWebsite": "https://nmap.org",
     "installation": {
       "linux": {

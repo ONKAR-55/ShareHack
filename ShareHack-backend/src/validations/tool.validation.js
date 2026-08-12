@@ -1,14 +1,14 @@
 import { z } from 'zod';
+import { CATEGORIES } from '../utils/constant.js';
 
-const toolCategories = ['Information Gathering', 'Enumeration', 'Web Testing'];
+const toolCategories = [...CATEGORIES, "Other"];
 
 export const createToolSchema = z.object({
   name: z.string({ required_error: 'Tool name is required' }).trim().min(2, 'Name must be at least 2 characters'),
   slug: z.string().trim().optional(),
   shortDescription: z.string({ required_error: 'Short description is required' }).trim().min(10, 'Description must be at least 10 characters'),
-  category: z.enum(toolCategories, {
-    errorMap: () => ({ message: 'Invalid category' }),
-  }),
+  category: z.enum(toolCategories, {errorMap: () => ({ message: 'Invalid category' }),}),
+  status: z.enum(['Pending', 'Approved', 'Rejected']).default('Pending'),
   tags: z.array(z.string().trim()).optional(),
   officialWebsite: z.string().url('Invalid URL').optional().or(z.literal('')),
   githubRepository: z.string().url('Invalid URL').optional().or(z.literal('')),
