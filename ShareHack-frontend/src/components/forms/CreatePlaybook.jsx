@@ -76,8 +76,8 @@ const CreatePlaybook = () => {
                 title,
                 shortDescription,
                 category,
+                pvt,
                 // Optional fields
-                description: shortDescription,
                 estimatedTime: `${steps.length * 15} mins`, // simple estimation
                 recommendedTools: allRecommendedTools,
                 customTools: allCustomTools,
@@ -126,7 +126,7 @@ const CreatePlaybook = () => {
     return (
         <div className="w-full max-w-4xl mx-auto px-4 py-8 bg-gray-900/50 border border-gray-800 rounded-2xl backdrop-blur-sm shadow-lg">
             <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-gray-400 hover:text-purple-400 transition-colors mb-8 font-medium">
-                <ArrowLeft size={20} /> <span>Back to Strategies</span>
+                <ArrowLeft size={20} /> <span>Back</span>
             </button>
 
             <div className="mb-8 border-b border-gray-800 pb-6 flex justify-between items-center">

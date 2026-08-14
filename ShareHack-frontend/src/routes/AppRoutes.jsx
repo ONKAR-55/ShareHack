@@ -19,6 +19,8 @@ import Documentation from '../pages/Documentation';
 import Contact from '../pages/Contact';
 import PrivacyPolicy from '../pages/legal/PrivacyPolicy';
 import TermsOfService from '../pages/legal/TermsOfService';
+import UpdatePlaybook from '../components/forms/UpdatePlaybook';
+
 // Admin Imports
 import Admin from '../pages/Admin';
 import AdminDashboard from '../pages/admin/Dashboard';
@@ -53,6 +55,11 @@ const AppRoutes = () => {
           <Route path="contact" element={<Contact />} />
           <Route path="privacy" element={<PrivacyPolicy />} />
           <Route path="terms" element={<TermsOfService />} />
+          <Route path="playbooks/:slug/edit" element={
+            <ProtectedRoute>
+              <UpdatePlaybook />
+            </ProtectedRoute>
+          } />
           <Route path="workspace" element={
             <ProtectedRoute>
               <Workspace />

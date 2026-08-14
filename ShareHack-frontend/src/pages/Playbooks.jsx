@@ -48,7 +48,7 @@ const Playbooks = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 grow">
         {filteredPlaybooks.map((playbook) => (
-          <FeaturePlaybook key={playbook.id} playbook={playbook} />
+          <FeaturePlaybook key={playbook._id} playbook={playbook} />
         ))}
 
         {filteredPlaybooks.length === 0 && (

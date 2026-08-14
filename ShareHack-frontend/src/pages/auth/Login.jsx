@@ -63,6 +63,7 @@ const Login = () => {
               </div>
               <input 
                 type="email" 
+                data-testid="email-input"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -77,6 +78,7 @@ const Login = () => {
               <label className="block text-gray-400 text-sm font-medium">Password</label>
               <button 
               onClick={handleresetpassword} 
+              data-testid="forgot-password-btn"
               className="text-green-500 hover:text-green-400 text-xs font-medium transition-colors">
                 Forgot password?
               </button>
@@ -87,6 +89,7 @@ const Login = () => {
               </div>
               <input 
                 type="password" 
+                data-testid="password-input"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -99,6 +102,7 @@ const Login = () => {
           <button 
             type="submit" 
             disabled={isLoading}
+            data-testid="signin-btn"
             className="w-full bg-green-600 hover:bg-green-500 text-white font-semibold py-2.5 rounded-lg flex items-center justify-center gap-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-2"
           >
             {isLoading ? 'Signing In...' : <><LogIn size={18} /> Sign In</>}

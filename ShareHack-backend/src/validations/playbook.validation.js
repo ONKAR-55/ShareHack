@@ -1,18 +1,5 @@
 import { z } from 'zod';
-
-const playbookCategories = [
-  'Web Application',
-  'API Testing',
-  'Bug Bounty',
-  'Network Pentesting',
-  'Active Directory',
-  'Mobile Security',
-  'Cloud Security',
-  'OSINT',
-  'Wireless Security',
-  'Custom',
-];
-
+import { CATEGORIES } from '../utils/constant.js';
 
 
 export const createPlaybookSchema = z.object({
@@ -20,7 +7,7 @@ export const createPlaybookSchema = z.object({
   slug: z.string().trim().optional(),
   shortDescription: z.string({ required_error: 'Short description is required' }).trim().min(10, 'Description must be at least 10 characters'),
   description: z.string().optional(),
-  category: z.enum(playbookCategories, {
+  category: z.enum(CATEGORIES, {
     errorMap: () => ({ message: 'Invalid category' }),
   }),
   estimatedTime: z.string().optional(),

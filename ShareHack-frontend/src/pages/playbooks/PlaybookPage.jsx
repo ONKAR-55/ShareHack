@@ -1,5 +1,5 @@
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Clock, ShieldAlert, Terminal, CheckCircle, User, Trash } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Clock, ShieldAlert, Terminal, CheckCircle, User, Trash, Edit } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { playbooksService } from '../../services/playbooks.service';
@@ -61,10 +61,10 @@ const PlaybookPage = () => {
   );
 
   const isAdmin = user?.role === 'admin';
-  const canDelete = isOwner || isAdmin;
+  const canEdit = isOwner || isAdmin;
 
   const handleDelete = async () => {
-    if (!canDelete) return;
+    if (!canEdit) return;
     if (!confirm('Are you sure you want to delete this playbook?')) return;
     try {
       await playbooksService.deletePlaybook(playbook._id);
@@ -169,7 +169,13 @@ const PlaybookPage = () => {
               })}
             </div>
             <div>
-              {canDelete && (
+              {canEdit && (
+                <button onClick={() => navigate(`/playbooks/${playbook.slug}/edit`)} className="mt-6 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 hover:text-blue-300 w-full py-2.5 rounded-lg font-bold transition-all border border-blue-500/20 flex items-center justify-center gap-2">
+                  <Edit size={16} />
+                  Edit Playbook
+                </button>
+              )}
+              {canEdit && (
                 <button onClick={handleDelete} className="mt-6 bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 w-full py-2.5 rounded-lg font-bold transition-all border border-red-500/20 flex items-center justify-center gap-2">
                   <Trash size={16} />
                   Delete Playbook

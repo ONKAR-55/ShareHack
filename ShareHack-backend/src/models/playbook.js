@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { CATEGORIES } from '../utils/constant';
+import { CATEGORIES } from '../utils/constant.js';
 
 // Sub-schema for statistics / lightweight analytics
 const playbookStatisticsSchema = new mongoose.Schema(
@@ -93,8 +93,13 @@ const playbookSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ['Draft', 'Published', 'Archived'],
+      enum: ['Published', 'Archived'],
       default: 'Published',
+    },
+
+    isPublic: {
+      type: Boolean,
+      default: true,
     },
 
     // Statistics
