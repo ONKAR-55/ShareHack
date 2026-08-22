@@ -3,9 +3,9 @@ import { Wrench, BookOpen, Users } from 'lucide-react';
 
 const HeroStatistics = () => {
   const stats = [
-    { icon: <Wrench size={35} />, value: "50+", label: "Tools", color: "text-red-500", bg: "bg-red-500/10" },
-    { icon: <BookOpen size={35} />, value: "20+", label: "Playbooks", color: "text-blue-500", bg: "bg-blue-500/10" },
-    { icon: <Users size={35} />, value: "100%", label: "Open Collaborations", color: "text-green-500", bg: "bg-green-500/10" },
+    { icon: <Wrench size={35} />, value: "Hight Performance", label: "Tools", color: "text-red-500", bg: "bg-red-500/10" },
+    { icon: <BookOpen size={35} />, value: "Best Practices", label: "Playbooks", color: "text-blue-500", bg: "bg-blue-500/10" },
+    { icon: <Users size={35} />, value: "Open Collaborations", label: "Community", color: "text-green-500", bg: "bg-green-500/10" },
   ];
 
   return (
@@ -24,7 +24,7 @@ const HeroStatistics = () => {
               {stat.icon}
             </div>
             <div>
-              <h3 className="text-5xl font-black text-white tracking-tight">{stat.value}</h3>
+              <h3 className="text-3xl font-black text-white tracking-tight">{stat.value}</h3>
               <p className="text-gray-400 font-medium">{stat.label}</p>
             </div>
           </motion.div>
