@@ -192,7 +192,7 @@ const ToolPage = () => {
                   </div>
                   <div className="p-4 text-gray-400 text-sm">
                     <span className="text-gray-300 font-medium block mb-1">Expected Output:</span>
-                    {cmd.expectedOutputs}
+                    {cmd.expectedOutput}
                   </div>
                 </div>
               ))}
