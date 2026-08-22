@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, User, LogIn } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
+import logo from '../../assets/logo.jpg'
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -32,7 +33,7 @@ const Navbar = () => {
         <div className="flex items-center  h-12 hover:h-16 transition-all duration-300">
           {/* Logo */}
           <div className="text-2xl font-bold text-green-500 tracking-wide flex items-center gap-1">
-            <img className='h-12' src="src/assets/logo.jpg" alt="ShareHack" />
+            <img className='h-12 rounded-lg ' src={logo} alt="SH" />
             ShareHack
           </div>
 
