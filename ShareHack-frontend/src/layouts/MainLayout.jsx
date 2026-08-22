@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom';
-import Navbar from '../components/Navbar/Navbar.jsx';
-import Footer from '../components/Footer/Footer.jsx';
+import Navbar from '../components/navbar/Navbar.jsx';
+import Footer from '../components/footer/Footer.jsx';
 
 const MainLayout = () => {
   return (
